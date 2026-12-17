@@ -7,17 +7,14 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="מעגל מגנטי">
 <meta name="theme-color" content="#10141b">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}</style>
 <title>מאמן מעגלים מגנטיים</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="אפליקציית תרגול בעברית למעגלים מגנטיים בתורת החשמל. חידון רב-ברירה בחמש רמות: סימונים ויחידות, המרות, קריאת נתונים, בחירת נוסחה ותרגיל מלא. עוברים לשאלה הבאה אחרי תשובה נכונה.">
 <style>
-/* layout: one narrow column — level tabs, progress, one question card, formula sheet */
-:root{--bg:#f3f5f8;--card:#fff;--fg:#17202e;--mute:#5b677a;--line:#d8dee8;--accent:#b4531d;--ok:#1c7a4a;--okbg:#e4f4eb;--bad:#b3261e;--badbg:#fbe9e7;--iron:#8b96a8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141b;--card:#19202b;--fg:#e8edf5;--mute:#9aa6b8;--line:#2d3746;--accent:#f09a5b;--ok:#62d39a;--okbg:#14301f;--bad:#ff8f85;--badbg:#391c1a;--iron:#647086;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10141b;--card:#19202b;--fg:#e8edf5;--mute:#9aa6b8;--line:#2d3746;--accent:#f09a5b;--ok:#62d39a;--okbg:#14301f;--bad:#ff8f85;--badbg:#391c1a;--iron:#647086;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,"Segoe UI",Arial,sans-serif}
-main{direction:rtl;max-width:620px;margin:auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:root{--bg:#f3f5f8;--card:#fff;--fg:#17202e;--mute:#5b677a;--line:#d8dee8;--accent:#b4531d;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141b;--card:#19202b;--fg:#e8edf5;--mute:#9aa6b8;--line:#2d3746;--accent:#fb923c;--ok:#4ade80;--okbg:#14532d;--bad:#f87171;--badbg:#7f1d1d}}
+:root[data-theme="dark"]{--bg:#10141b;--card:#19202b;--fg:#e8edf5;--mute:#9aa6b8;--line:#2d3746;--accent:#fb923c;--ok:#4ade80;--okbg:#14532d;--bad:#f87171;--badbg:#7f1d1d}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,"Segoe UI",Arial,sans-serif;margin:0}
+main{direction:rtl;max-width:620px;margin:auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 h1{font-size:1.45rem;margin:0 0 12px}
 button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -25,78 +22,125 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outli
 #levels button{padding:6px 12px;font-size:.9rem}
 #levels button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
 #stats{color:var(--mute);font-size:.9rem;margin:12px 0 4px;font-variant-numeric:tabular-nums}
-#bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}#bar i{display:block;height:100%;background:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
-.story{margin:0 0 12px}.q{font-weight:700;margin:0 0 12px}.step{color:var(--accent);font-size:.9rem;margin:0}
+#bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}#bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px}
+.story{margin:0 0 12px}.q{font-weight:700;margin:0 0 12px}.step{color:var(--accent);font-size:.9rem;font-weight:700;margin-bottom:4px}
 .opts{display:grid;gap:10px}.opts button{text-align:right;min-width:0}
 .opts button.ok{background:var(--okbg);border-color:var(--ok)}.opts button.bad{background:var(--badbg);border-color:var(--bad)}
 .opts button:disabled{cursor:default}
 bdi{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 #fb{margin-top:12px}#fb p{margin:0 0 10px}
 #next{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:700;width:100%}
-svg{display:block;width:100%;max-width:300px;margin:0 auto 10px}svg text{fill:var(--fg);font:14px system-ui;direction:ltr}
+svg{display:block;width:100%;max-width:300px;margin:0 auto 10px}svg text{fill:var(--fg);font:14px system-ui}
 details{margin-top:16px}summary{cursor:pointer;font-weight:700}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.95rem}td{border-bottom:1px solid var(--line);padding:6px 4px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.95rem}td{border-bottom:1px solid var(--line);padding:8px 6px}
+
+.auth-box{max-width:420px;margin:40px auto;background:var(--card);padding:24px;border-radius:14px;border:1px solid var(--line);text-align:center;direction:rtl}
+.auth-box input{width:100%;padding:10px;margin:8px 0;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;box-sizing:border-box;font-size:16px}
+.auth-btn{padding:10px 14px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:15px;cursor:pointer;font-weight:700}
+.auth-btn.full{width:100%;margin-top:10px}
+.auth-btn.sec{background:#64748b}
+.auth-btn.ok{background:#16a34a}
+.auth-btn.warn{background:#d97706}
+.auth-btn.del{background:#dc2626}
+.hidden{display:none!important}
+#admin-panel{max-width:620px;margin:16px auto;background:var(--card);padding:16px;border-radius:14px;border:2px solid var(--accent);direction:rtl}
+.user-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:8px}
+.badge{padding:3px 8px;border-radius:12px;font-size:12px;font-weight:700}
+.badge-wait{background:#fef3c7;color:#b45309}
+.badge-ok{background:#dcfce7;color:#15803d}
 </style>
 </head>
 <body>
-<main>
-<h1>מאמן מעגלים מגנטיים</h1>
-<nav id="levels" aria-label="רמות"></nav>
-<div id="stats"></div><div id="bar"><i></i></div>
-<section class="card" id="card"></section>
-<details><summary>דף נוסחאות ויחידות</summary><div class="card tw"><table id="sheet"></table></div></details>
-</main>
+
+<div id="auth-screen" class="auth-box">
+  <h2 id="auth-title" style="margin-top:0;">התחברות למאמן מעגלים מגנטיים</h2>
+  <input type="email" id="email" placeholder="אימייל" />
+  <input type="password" id="password" placeholder="סיסמה (לפחות 6 תווים)" />
+  <button id="submit-btn" class="auth-btn full">התחבר</button>
+  <button id="toggle-mode-btn" class="auth-btn sec full">אין לי חשבון - להרשמה</button>
+  <div id="auth-msg" style="color:var(--bad);margin-top:10px;font-size:14px;"></div>
+</div>
+
+<div id="pending-screen" class="auth-box hidden">
+  <h2 style="margin-top:0;">החשבון ממתין לאישור</h2>
+  <p>הבקשה שלך התקבלה. ברגע שמנהל המערכת יאשר אותך, התרגול ייפתח אוטומטית.</p>
+  <button id="logout-pending-btn" class="auth-btn sec full">התנתק</button>
+</div>
+
+<div id="app-content" class="hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;max-width:620px;margin:10px auto 0;padding:0 16px;direction:rtl;">
+    <span style="font-size:14px;color:var(--mute);">מחובר: <strong id="user-email" style="color:var(--fg);"></strong></span>
+    <button id="logout-btn" class="auth-btn del" style="padding:6px 12px;font-size:13px;">התנתק</button>
+  </div>
+
+  <div id="admin-panel" class="hidden">
+    <h3 style="margin-top:0;">ניהול ואישור משתמשים</h3>
+    <div id="users-list">טוען משתמשים...</div>
+  </div>
+
+  <main>
+    <h1>מאמן מעגלים מגנטיים</h1>
+    <nav id="levels" aria-label="רמות"></nav>
+    <div id="stats"><div></div><div id="bar"><i></i></div></div>
+    <section class="card" id="card"></section>
+    <details><summary>דף נוסחאות ויחידות</summary><div class="card tw"><table id="sheet"></table></div></details>
+  </main>
+</div>
+
 <script>
 const L=s=>`<bdi dir="ltr">${s}</bdi>`;
 const pick=a=>a[Math.random()*a.length|0];
 const n=x=>String(+x.toPrecision(4));
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-/* mk(question, correct, wrongs, explanation) */
-const mk=(q,c,w,ex)=>({q,ex,c,o:mix([c,...mix([...new Set(w)].filter(x=>x!==c)).slice(0,3)])});
+const mk=(q,c,w,ex)=>({q,ex,c,o:mix([c,...mix([...new Set(w)].filter(x=>x!=c)).slice(0,3)])});
 
-const SYM=[["N","מספר הליפופים","ללא יחידה"],["I","זרם","A"],["F","כוח מגנטו-מניע","At"],["Φ","שטף מגנטי","Wb"],["B","צפיפות שטף מגנטי","T"],["H","עוצמת שדה מגנטי","A/m"],["R","התנגדות מגנטית","At/Wb"],["l","אורך המסלול המגנטי","m"],["A","שטח חתך","m²"],["μ","חדירות מגנטית","H/m"]];
-const FORM=[["F = N · I","F",["N","I"]],["H = F / l","H",["F","l"]],["B = Φ / A","B",["Φ","A"]],["μ = B / H","μ",["B","H"]],["R = F / Φ","R",["F","Φ"]],["Φ = B · A","Φ",["B","A"]],["I = F / N","I",["F","N"]],["F = H · l","F",["H","l"]]];
+const SYM=[["N","מספר הליפופים","ללא יחידה"],["I","זרם","A"],["F","כוח מגנטו-מניע","At"],["Φ","שטף מגנטי","Wb"],["B","צפיפות שטף","T"],["H","עוצמת שדה","A/m"],["l","אורך מסלול","m"],["A","שטח חתך","m²"]];
+const FORM=[["F = N · I","F",["N","I"]],["H = F / l","H",["F","l"]],["B = Φ / A","B",["Φ","A"]],["Φ = B · A","Φ",["B","A"]],["F = H · l","F",["H","l"]]];
 
 function symbols(){
   const [s,name,u]=pick(SYM),t=pick([0,1,2]),others=SYM.filter(x=>x[0]!==s);
-  if(t===0)return{...mk(`באיזו אות מסמנים ${name}?`,L(s),others.map(x=>L(x[0])),`${name} מסומן באות ${L(s)}.`)};
+  if(t===0)return mk(`באיזו אות מסמנים את ה${name}?`,L(s),others.map(x=>L(x[0])),`${name} מסומן באות ${L(s)}.`);
   if(t===1)return mk(`מה מייצגת האות ${L(s)}?`,name,others.map(x=>x[1]),`${L(s)} היא ${name}.`);
-  return mk(`מהי היחידה של ${name} (${L(s)})?`,L(u),others.map(x=>L(x[2])),`${name} נמדד ביחידה ${L(u)}.`);
+  return mk(`מהי היחידה של ${name} (${L(s)})?`,L(u),others.map(x=>L(x[2])),`${name} נמדד ביחידת ${L(u)}.`);
 }
 function convert(){
-  const [from,to,f,name]=pick([["cm","m",.01,"אורך"],["cm²","m²",1e-4,"שטח חתך"],["mm²","m²",1e-6,"שטח חתך"],["mA","A",.001,"זרם"],["mWb","Wb",.001,"שטף מגנטי"]]);
+  const [from,to,f,name]=pick([["cm","m",.01,"אורך"],["cm²","m²",1e-4,"שטח חתך"],["mm²","m²",1e-6,"שטח חתך"],["mWb","Wb",1e-3,"שטף מגנטי"],["mA","A",1e-3,"זרם"]]);
   const v=pick([2,4,5,8,12,25,40,50,200,500]),r=v*f,o=x=>L(`${n(x)} ${to}`);
-  return mk(`המר ${name} של ${L(v+" "+from)} ליחידה ${L(to)}.`,o(r),[o(r*10),o(r/10),o(r*100),o(r/100),o(v)],`${L(`1 ${from} = ${n(f)} ${to}`)}, לכן ${L(`${v} × ${n(f)} = ${n(r)} ${to}`)}.`);
+  return mk(`המר ${name} של ${L(v+" "+from)} ליחידות ${L(to)}.`,o(r),[o(r*10),o(r/10),o(r*100),o(r/100)],`${L(v+" "+from)} = ${o(r)}.`);
 }
 function reading(){
-  const N=pick([100,200,300,400,500]),mA=pick([200,500,800,1500]),cm=pick([20,40,50,60]),cm2=pick([4,5,8,10]);
-  const story=`על ליבת ברזל שאורך המסלול המגנטי בה ${L(cm+" cm")} ושטח החתך שלה ${L(cm2+" cm²")} מלופף סליל בן ${L(N)} ליפופים. בסליל זורם זרם של ${L(mA+" mA")}.`;
+  const N=pick([100,200,300,400,500]),mA=pick([200,500,800,1500]),cm=pick([20,40,50,60]),cm2=pick([4,5,8,10]),mWb=pick([2,4,6,10]);
+  const story=`הנתונים במעגל המגנטי הם: ליבת ברזל שאורך המסלול המגנטי בה ${L(cm+" cm")} ושטח החתך שלה ${L(cm2+" cm²")}, סליל בעל ${L(N)} ליפופים שזורם בו זרם ${L(mA+" mA")}, ושטף מגנטי ${L(mWb+" mWb")}.`;
   const [what,c,w,ex]=pick([
-    ["N",N,[cm,mA,cm2,N/10,N*10],"N הוא מספר הליפופים."],
-    ["I",mA/1000+" A",[mA+" A",mA/100+" A",N+" A",mA/10+" A",mA/10000+" A"],`${L("1000 mA = 1 A")}.`],
-    ["l",cm/100+" m",[cm+" m",cm/10+" m",cm2/100+" m"],`${L("100 cm = 1 m")}.`],
-    ["A",n(cm2*1e-4)+" m²",[n(cm2*.01)+" m²",cm2+" m²",n(cm2*.001)+" m²"],`${L("1 cm² = 0.0001 m²")}.`]]);
+    ["N",N,[cm,mA,cm2,N/10,N*10],`N הוא מספר הליפופים.`],
+    ["I",mA/1000+" A",[mA+" A",mA/100+" A",N+" A",mA/10+" A",mA/10000+" A"],`${L("1000 mA = 1 A")} ולכן ${L(mA+" mA = "+n(mA/1000)+" A")}.`],
+    ["l",cm/100+" m",[cm+" m",cm/10+" m",cm2/100+" m",cm*100+" m"],`${L("100 cm = 1 m")} ולכן ${L(cm+" cm = "+n(cm/100)+" m")}.`],
+    ["A",n(cm2*1e-4)+" m²",[n(cm2*.01)+" m²",cm2+" m²",cm2+" m²",n(cm2*.001)+" m²"],`${L("1 cm² = 0.0001 m²")} ולכן ${L(cm2+" cm² = "+n(cm2*1e-4)+" m²")}.`],
+    ["Φ",n(mWb*1e-3)+" Wb",[mWb+" Wb",n(mWb*.01)+" Wb",n(mWb*.1)+" Wb",n(mWb*1e-4)+" Wb"],`${L("1000 mWb = 1 Wb")} ולכן ${L(mWb+" mWb = "+n(mWb*1e-3)+" Wb")}.`]
+  ]);
   return {...mk(`מהו הערך של ${L(what)} ביחידות תקניות?`,L(c),w.map(x=>L(x)),ex),story,fig:[N,mA+" mA",cm+" cm",cm2+" cm²"]};
 }
 function method(){
   const [f,t,g]=pick(FORM),name=s=>SYM.find(x=>x[0]===s)[1];
-  return mk(`נתונים ${name(g[0])} (${L(g[0])}) ו${name(g[1])} (${L(g[1])}). צריך למצוא ${name(t)} (${L(t)}). באיזו נוסחה תשתמש?`,L(f),FORM.filter(x=>x[0]!==f&&x[1]!==t).map(x=>L(x[0])),`בנוסחה ${L(f)} הנעלם הוא ${L(t)} ושני הגדלים האחרים נתונים.`);
+  return mk(`נתונים ${name(g[0])} (${L(g[0])}) ו-${name(g[1])} (${L(g[1])}). צריך למצוא ${name(t)} (${L(t)}). באיזו נוסחה נשתמש?`,L(f),FORM.map(x=>L(x[0])),`הנוסחה המחברת את הנתונים למבוקש היא ${L(f)}.`);
 }
-/* full exercise: a chain of steps on one story */
 function full(){
-  const N=pick([100,200,400,500]),I=pick([.5,1,2,4]),cm=pick([20,25,40,50]),cm2=pick([4,5,8,10]),mWb=pick([.4,.5,.8,1,2]);
+  const N=pick([100,200,400,500]),I=pick([.5,1,2,4]),cm=pick([20,25,40,50]),cm2=pick([4,5,8,10]),mWb=pick([2,4,6,8]);
   const l=cm/100,A=cm2*1e-4,Phi=mWb/1000,F=N*I,H=F/l,B=Phi/A;
-  const story=`על ליבה מגנטית שאורך המסלול בה ${L(cm+" cm")} ושטח החתך שלה ${L(cm2+" cm²")} מלופף סליל בן ${L(N)} ליפופים, שזורם בו זרם של ${L(I+" A")}. השטף המגנטי בליבה הוא ${L(mWb+" mWb")}. יש לחשב את הכוח המגנטו-מניע, את עוצמת השדה המגנטי ואת צפיפות השטף.`;
+  const story=`על ליבה מגנטית שאורך המסלול בה ${L(cm+" cm")} ושטח החתך שלה ${L(cm2+" cm²")} מלופף סליל בן ${L(N)} ליפופים שבו זרם ${L(I+" A")}. השטף המגנטי בליבה הוא ${L(mWb+" mWb")}.`;
   const fig=[N,I+" A",cm+" cm",cm2+" cm²"];
   const data=(i,len,ar,p)=>L(`N=${N}, I=${i} A, l=${len} m, A=${ar} m², Φ=${p} Wb`);
   const calc=(label,formula,sub,v,u)=>[
-    mk(`${label}: באיזו נוסחה משתמשים?`,L(formula),["F = N · I","F = N / I","H = F / l","H = F · l","B = Φ / A","B = Φ · A","R = F / Φ"].map(L),`הנוסחה היא ${L(formula)}.`),
-    mk(`${label}: מהי התוצאה?`,L(`${n(v)} ${u}`),[v*10,v/10,v*2,v/2,v*100].map(x=>L(`${n(x)} ${u}`)),`מציבים: ${L(`${sub} = ${n(v)} ${u}`)}.`)];
-  const steps=[mk("איזה רישום נתונים נכון (ביחידות תקניות)?",data(I,n(l),n(A),n(Phi)),[data(I,cm,n(A),n(Phi)),data(I,n(l),n(cm2/100),n(Phi)),data(I,n(l),n(A),mWb)],`${L(`${cm} cm = ${n(l)} m`)}, ${L(`${cm2} cm² = ${n(A)} m²`)}, ${L(`${mWb} mWb = ${n(Phi)} Wb`)}.`),
+    mk(`${label}: באיזו נוסחה משתמשים?`,L(formula),["F = N · I","F = N / I","H = F / l","H = F · l","B = Φ / A","B = Φ · A"],`לחישוב ${label} משתמשים בנוסחה ${L(formula)}.`),
+    mk(`${label}: מהי התוצאה?`,L(`${n(v)} ${u}`),[v*10,v/10,v*2,v/2,v*100].map(x=>L(`${n(x)} ${u}`)),`${L(sub)} = ${L(n(v)+" "+u)}.`)
+  ];
+  const steps=[
+    mk("איזה רישום נתונים נכון (ביחידות תקניות)?",data(I,l,A,Phi),[data(I,cm,cm2,Phi),data(I,l,cm2*1e-2,Phi),data(I,l,A,mWb)],`ממירים cm למטרים (חלקי 100), cm² למטרים רבועים (חלקי 10,000) ו-mWb לוובר (חלקי 1000).`),
     ...calc("כוח מגנטו-מניע F","F = N · I",`F = ${N} × ${I}`,F,"At"),
     ...calc("עוצמת שדה H","H = F / l",`H = ${n(F)} / ${n(l)}`,H,"A/m"),
-    ...calc("צפיפות שטף B","B = Φ / A",`B = ${n(Phi)} / ${n(A)}`,B,"T")];
+    ...calc("צפיפות שטף B","B = Φ / A",`B = ${n(Phi)} / ${n(A)}`,B,"T")
+  ];
   return steps.map((s,i)=>({...s,story,fig,step:`צעד ${i+1} מתוך ${steps.length}`}));
 }
 const LV=[["1. סימונים",symbols],["2. המרות",convert],["3. קריאת נתונים",reading],["4. בחירת נוסחה",method],["5. תרגיל מלא",full]];
@@ -106,34 +150,186 @@ try{const s=JSON.parse(localStorage.getItem("magnet"));if(s&&s.done)S=s}catch(e)
 const save=()=>{try{localStorage.setItem("magnet",JSON.stringify(S))}catch(e){}};
 let Q,queue=[],tried=false,last="";
 const $=id=>document.getElementById(id);
-const figure=([N,I,len,A])=>`<svg viewBox="0 0 300 170" role="img" aria-label="שרטוט ליבה וסליל"><path fill="none" stroke="var(--iron)" stroke-width="24" d="M80 30H220V140H80Z"/><path fill="none" stroke="var(--accent)" stroke-width="4" d="M20 55H66L96 65L64 75L96 85L64 95L96 105L64 115H20"/><path fill="none" stroke="var(--fg)" stroke-dasharray="5 5" d="M80 30H220V140H80Z"/><text x="4" y="47">I=${I}</text><text x="4" y="135">N=${N}</text><text x="120" y="80">l=${len}</text><text x="120" y="104">A=${A}</text></svg>`;
+const figure=([N,I,len,A])=>`<svg viewBox="0 0 300 170" role="img" aria-label="שרטוט ליבה וסליל"><rect x="75" y="25" width="185" height="115" rx="8" fill="none" stroke="currentColor" stroke-width="18"/><text x="168" y="13" text-anchor="middle">l = ${len}</text><text x="272" y="86" text-anchor="start">A = ${A}</text><g stroke="var(--accent)" stroke-width="3" fill="none"><path d="M58 52h34M58 68h34M58 84h34M58 100h34M58 116h34"/></g><text x="48" y="78" text-anchor="end">N = ${N}</text><text x="48" y="98" text-anchor="end">I = ${I}</text></svg>`;
 function header(){
-  $("levels").innerHTML=LV.map((l,i)=>`<button aria-pressed="${i===S.lv}" data-i="${i}">${l[0]}${S.done[i]>=GOAL?" ✓":""}</button>`).join("");
+  $("levels").innerHTML=LV.map((l,i)=>`<button aria-pressed="${i===S.lv}" data-i="${i}">${l[0]} (${S.done[i]}/${GOAL})</button>`).join("");
   const d=S.done[S.lv];
   $("stats").textContent=`נענו ברמה: ${d} · נכון בניסיון ראשון: ${S.first[S.lv]} · יעד: ${GOAL}`;
   $("bar").firstChild.style.width=Math.min(100,d/GOAL*100)+"%";
 }
 function next(){
-  if(!queue.length){let r,k=0;do{r=LV[S.lv][1]()}while(!Array.isArray(r)&&r.q+r.c===last&&k++<9);queue=[].concat(r)}
+  if(!queue.length){let r,k=0;do{r=LV[S.lv][1]()}while(!Array.isArray(r)&&r.q+r.c===last&&k++<9);queue=Array.isArray(r)?r:[r]}
   Q=queue.shift();last=Q.q+Q.c;tried=false;
-  $("card").innerHTML=(Q.step?`<p class="step">${Q.step}</p>`:"")+(Q.story?`<p class="story">${Q.story}</p>${figure(Q.fig)}`:"")+`<p class="q">${Q.q}</p><div class="opts">${Q.o.map((o,i)=>`<button data-o="${i}">${o}</button>`).join("")}</div><div id="fb" aria-live="polite"></div>`;
+  $("card").innerHTML=(Q.step?`<p class="step">${Q.step}</p>`:"")+(Q.story?`<p class="story">${Q.story}</p>`:"")+(Q.fig?figure(Q.fig):"")+`<p class="q">${Q.q}</p><div class="opts">${Q.o.map((x,i)=>`<button data-i="${i}">${x}</button>`).join("")}</div><div id="fb"></div>`;
 }
 $("levels").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.lv=+b.dataset.i;queue=[];save();header();next()};
 $("card").onclick=e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.id==="next"){next();return}
-  if(Q.o[b.dataset.o]===Q.c){
+  if(Q.o[b.dataset.i]===Q.c){
     b.classList.add("ok");document.querySelectorAll(".opts button").forEach(x=>x.disabled=true);
     S.done[S.lv]++;if(!tried)S.first[S.lv]++;save();header();
-    $("fb").innerHTML=`<p><strong>נכון!</strong> ${Q.ex}</p>`+(S.done[S.lv]===GOAL&&S.lv<4?`<p>הגעת ליעד ברמה הזאת. אפשר לעבור לרמה ${S.lv+2} בכפתורים למעלה.</p>`:"")+`<button id="next">לשאלה הבאה</button>`;
+    $("fb").innerHTML=`<p><strong>נכון!</strong> ${Q.ex}</p>`+(S.done[S.lv]===GOAL&&S.lv<4?`<p>הגעת ליעד! אפשר להמשיך לרמה הבאה.</p>`:"")+`<button id="next">השאלה הבאה</button>`;
   }else{
     tried=true;b.classList.add("bad");b.disabled=true;
     $("fb").innerHTML=`<p><strong>לא מדויק, נסה שוב.</strong> רמז: ${Q.ex}</p>`;
   }
 };
-$("sheet").innerHTML=SYM.map(s=>`<tr><td>${L(s[0])}</td><td>${s[1]}</td><td>${L(s[2])}</td></tr>`).join("")+["F = N · I","H = F / l","B = Φ / A","B = μ · H","R = F / Φ","R = l / (μ · A)"].map(f=>`<tr><td colspan="3">${L(f)}</td></tr>`).join("");
+$("sheet").innerHTML=SYM.map(s=>`<tr><td>${L(s[0])}</td><td>${s[1]}</td><td>${L(s[2])}</td></tr>`).join("");
 header();next();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+
+<script type="module">
+import { initializeApp } from "https://gstatic.com";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://gstatic.com";
+
+const ADMIN_UID = "YOUR_ADMIN_UID";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBJbcpICcSRCrKpZFQYIQgazWUrnltjSrM",
+  authDomain: "https://firebaseapp.com",
+  projectId: "magnet-e8d47",
+  storageBucket: "magnet-e8d47.firebasestorage.app",
+  messagingSenderId: "388230540740",
+  appId: "1:388230540740:web:3076e6dfbecc2672744891",
+  measurementId: "G-YXGP6XZHRN"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let isRegisterMode = false;
+let unsubscribeUserDoc = null;
+let unsubscribeAllUsers = null;
+const currentSessionId = crypto.randomUUID();
+
+const authScreen = document.getElementById("auth-screen");
+const pendingScreen = document.getElementById("pending-screen");
+const appContent = document.getElementById("app-content");
+const adminPanel = document.getElementById("admin-panel");
+const authMsg = document.getElementById("auth-msg");
+
+document.getElementById("toggle-mode-btn").onclick = () => {
+  isRegisterMode = !isRegisterMode;
+  document.getElementById("auth-title").innerText = isRegisterMode ? "הרשמה למאמן מעגלים מגנטיים" : "התחברות למאמן מעגלים מגנטיים";
+  document.getElementById("submit-btn").innerText = isRegisterMode ? "הירשם" : "התחבר";
+  document.getElementById("toggle-mode-btn").innerText = isRegisterMode ? "כבר יש לי חשבון - להתחברות" : "אין לי חשבון - להרשמה";
+  authMsg.innerText = "";
+};
+
+document.getElementById("submit-btn").onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  authMsg.innerText = "";
+  try {
+    if (isRegisterMode) {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      await setDoc(doc(db, "users", cred.user.uid), {
+        email, approved: false, activeSessionId: currentSessionId, createdAt: new Date().toISOString()
+      });
+    } else {
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      await updateDoc(doc(db, "users", cred.user.uid), { activeSessionId: currentSessionId });
+    }
+  } catch (err) {
+    authMsg.innerText = "שגיאה: " + err.message;
+  }
+};
+
+const handleLogout = () => signOut(auth);
+document.getElementById("logout-btn").onclick = handleLogout;
+document.getElementById("logout-pending-btn").onclick = handleLogout;
+
+function loadAdminUsersList() {
+  const usersListEl = document.getElementById("users-list");
+  unsubscribeAllUsers = onSnapshot(collection(db, "users"), (snapshot) => {
+    usersListEl.innerHTML = "";
+    let count = 0;
+    snapshot.forEach((userDoc) => {
+      const u = userDoc.data();
+      const uid = userDoc.id;
+      if (uid === ADMIN_UID) return;
+      count++;
+      const row = document.createElement("div");
+      row.className = "user-row";
+      row.innerHTML = `<div><strong>${u.email}</strong><br><span class="badge ${u.approved ? 'badge-ok' : 'badge-wait'}">${u.approved ? 'מאושר' : 'ממתין לאישור'}</span></div><div style="display:flex;gap:6px;"><button class="auth-btn toggle-btn ${u.approved ? 'warn' : 'ok'}" data-uid="${uid}" data-status="${!u.approved}">${u.approved ? 'בטל' : 'אשר'}</button><button class="auth-btn del delete-btn" data-uid="${uid}" data-email="${u.email}">מחק</button></div>`;
+      usersListEl.appendChild(row);
+    });
+    if (count === 0) usersListEl.innerHTML = "<p style='color:var(--mute);'>אין משתמשים רשומים כרגע.</p>";
+
+    usersListEl.querySelectorAll(".toggle-btn").forEach(btn => {
+      btn.onclick = async () => {
+        await updateDoc(doc(db, "users", btn.dataset.uid), { approved: btn.dataset.status === "true" });
+      };
+    });
+    usersListEl.querySelectorAll(".delete-btn").forEach(btn => {
+      btn.onclick = async () => {
+        if (confirm(`האם למחוק את המשתמש ${btn.dataset.email}?`)) {
+          await deleteDoc(doc(db, "users", btn.dataset.uid));
+        }
+      };
+    });
+  });
+}
+
+onAuthStateChanged(auth, async (user) => {
+  if (unsubscribeUserDoc) unsubscribeUserDoc();
+  if (unsubscribeAllUsers) unsubscribeAllUsers();
+
+  if (!user) {
+    authScreen.classList.remove("hidden");
+    pendingScreen.classList.add("hidden");
+    appContent.classList.add("hidden");
+    adminPanel.classList.add("hidden");
+    return;
+  }
+
+  document.getElementById("user-email").innerText = user.email;
+  const userRef = doc(db, "users", user.uid);
+  const isAdmin = user.uid === ADMIN_UID;
+
+  const snap = await getDoc(userRef);
+  if (snap.exists()) {
+    await updateDoc(userRef, { activeSessionId: currentSessionId });
+  } else if (!isAdmin) {
+    alert("החשבון שלך הוסר מהמערכת.");
+    signOut(auth);
+    return;
+  }
+
+  if (isAdmin) {
+    adminPanel.classList.remove("hidden");
+    loadAdminUsersList();
+  } else {
+    adminPanel.classList.add("hidden");
+  }
+
+  unsubscribeUserDoc = onSnapshot(userRef, (docSnap) => {
+    if (!docSnap.exists() && !isAdmin) {
+      alert("החשבון שלך הוסר על ידי המנהל.");
+      signOut(auth);
+      return;
+    }
+    const data = docSnap.data() || {};
+    if (!isAdmin && data.activeSessionId && data.activeSessionId !== currentSessionId) {
+      alert("התנתקת אוטומטית כיוון שבוצעה התחברות לחשבון ממכשיר אחר.");
+      signOut(auth);
+      return;
+    }
+    if (isAdmin || data.approved === true) {
+      authScreen.classList.add("hidden");
+      pendingScreen.classList.add("hidden");
+      appContent.classList.remove("hidden");
+    } else {
+      authScreen.classList.add("hidden");
+      pendingScreen.classList.remove("hidden");
+      appContent.classList.add("hidden");
+    }
+  });
+});
+</script>
 </body>
 </html>
