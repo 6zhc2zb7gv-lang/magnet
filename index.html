@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="מעגל מגנטי">
+<meta name="theme-color" content="#10141b">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+<title>מאמן מעגלים מגנטיים</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="אפליקציית תרגול בעברית למעגלים מגנטיים בתורת החשמל. חידון רב-ברירה בחמש רמות: סימונים ויחידות, המרות, קריאת נתונים, בחירת נוסחה ותרגיל מלא. עוברים לשאלה הבאה אחרי תשובה נכונה.">
+<style>
+/* layout: one narrow column — level tabs, progress, one question card, formula sheet */
+:root{--bg:#f3f5f8;--card:#fff;--fg:#17202e;--mute:#5b677a;--line:#d8dee8;--accent:#b4531d;--ok:#1c7a4a;--okbg:#e4f4eb;--bad:#b3261e;--badbg:#fbe9e7;--iron:#8b96a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141b;--card:#19202b;--fg:#e8edf5;--mute:#9aa6b8;--line:#2d3746;--accent:#f09a5b;--ok:#62d39a;--okbg:#14301f;--bad:#ff8f85;--badbg:#391c1a;--iron:#647086;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141b;--card:#19202b;--fg:#e8edf5;--mute:#9aa6b8;--line:#2d3746;--accent:#f09a5b;--ok:#62d39a;--okbg:#14301f;--bad:#ff8f85;--badbg:#391c1a;--iron:#647086;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,"Segoe UI",Arial,sans-serif}
+main{direction:rtl;max-width:620px;margin:auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:1.45rem;margin:0 0 12px}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#levels{display:flex;flex-wrap:wrap;gap:8px}
+#levels button{padding:6px 12px;font-size:.9rem}
+#levels button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+#stats{color:var(--mute);font-size:.9rem;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+#bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}#bar i{display:block;height:100%;background:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
+.story{margin:0 0 12px}.q{font-weight:700;margin:0 0 12px}.step{color:var(--accent);font-size:.9rem;margin:0}
+.opts{display:grid;gap:10px}.opts button{text-align:right;min-width:0}
+.opts button.ok{background:var(--okbg);border-color:var(--ok)}.opts button.bad{background:var(--badbg);border-color:var(--bad)}
+.opts button:disabled{cursor:default}
+bdi{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+#fb{margin-top:12px}#fb p{margin:0 0 10px}
+#next{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:700;width:100%}
+svg{display:block;width:100%;max-width:300px;margin:0 auto 10px}svg text{fill:var(--fg);font:14px system-ui;direction:ltr}
+details{margin-top:16px}summary{cursor:pointer;font-weight:700}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.95rem}td{border-bottom:1px solid var(--line);padding:6px 4px}
+</style>
+</head>
+<body>
+<main>
+<h1>מאמן מעגלים מגנטיים</h1>
+<nav id="levels" aria-label="רמות"></nav>
+<div id="stats"></div><div id="bar"><i></i></div>
+<section class="card" id="card"></section>
+<details><summary>דף נוסחאות ויחידות</summary><div class="card tw"><table id="sheet"></table></div></details>
+</main>
+<script>
+const L=s=>`<bdi dir="ltr">${s}</bdi>`;
+const pick=a=>a[Math.random()*a.length|0];
+const n=x=>String(+x.toPrecision(4));
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* mk(question, correct, wrongs, explanation) */
+const mk=(q,c,w,ex)=>({q,ex,c,o:mix([c,...mix([...new Set(w)].filter(x=>x!==c)).slice(0,3)])});
+
+const SYM=[["N","מספר הליפופים","ללא יחידה"],["I","זרם","A"],["F","כוח מגנטו-מניע","At"],["Φ","שטף מגנטי","Wb"],["B","צפיפות שטף מגנטי","T"],["H","עוצמת שדה מגנטי","A/m"],["R","התנגדות מגנטית","At/Wb"],["l","אורך המסלול המגנטי","m"],["A","שטח חתך","m²"],["μ","חדירות מגנטית","H/m"]];
+const FORM=[["F = N · I","F",["N","I"]],["H = F / l","H",["F","l"]],["B = Φ / A","B",["Φ","A"]],["μ = B / H","μ",["B","H"]],["R = F / Φ","R",["F","Φ"]],["Φ = B · A","Φ",["B","A"]],["I = F / N","I",["F","N"]],["F = H · l","F",["H","l"]]];
+
+function symbols(){
+  const [s,name,u]=pick(SYM),t=pick([0,1,2]),others=SYM.filter(x=>x[0]!==s);
+  if(t===0)return{...mk(`באיזו אות מסמנים ${name}?`,L(s),others.map(x=>L(x[0])),`${name} מסומן באות ${L(s)}.`)};
+  if(t===1)return mk(`מה מייצגת האות ${L(s)}?`,name,others.map(x=>x[1]),`${L(s)} היא ${name}.`);
+  return mk(`מהי היחידה של ${name} (${L(s)})?`,L(u),others.map(x=>L(x[2])),`${name} נמדד ביחידה ${L(u)}.`);
+}
+function convert(){
+  const [from,to,f,name]=pick([["cm","m",.01,"אורך"],["cm²","m²",1e-4,"שטח חתך"],["mm²","m²",1e-6,"שטח חתך"],["mA","A",.001,"זרם"],["mWb","Wb",.001,"שטף מגנטי"]]);
+  const v=pick([2,4,5,8,12,25,40,50,200,500]),r=v*f,o=x=>L(`${n(x)} ${to}`);
+  return mk(`המר ${name} של ${L(v+" "+from)} ליחידה ${L(to)}.`,o(r),[o(r*10),o(r/10),o(r*100),o(r/100),o(v)],`${L(`1 ${from} = ${n(f)} ${to}`)}, לכן ${L(`${v} × ${n(f)} = ${n(r)} ${to}`)}.`);
+}
+function reading(){
+  const N=pick([100,200,300,400,500]),mA=pick([200,500,800,1500]),cm=pick([20,40,50,60]),cm2=pick([4,5,8,10]);
+  const story=`על ליבת ברזל שאורך המסלול המגנטי בה ${L(cm+" cm")} ושטח החתך שלה ${L(cm2+" cm²")} מלופף סליל בן ${L(N)} ליפופים. בסליל זורם זרם של ${L(mA+" mA")}.`;
+  const [what,c,w,ex]=pick([
+    ["N",N,[cm,mA,cm2,N/10,N*10],"N הוא מספר הליפופים."],
+    ["I",mA/1000+" A",[mA+" A",mA/100+" A",N+" A",mA/10+" A",mA/10000+" A"],`${L("1000 mA = 1 A")}.`],
+    ["l",cm/100+" m",[cm+" m",cm/10+" m",cm2/100+" m"],`${L("100 cm = 1 m")}.`],
+    ["A",n(cm2*1e-4)+" m²",[n(cm2*.01)+" m²",cm2+" m²",n(cm2*.001)+" m²"],`${L("1 cm² = 0.0001 m²")}.`]]);
+  return {...mk(`מהו הערך של ${L(what)} ביחידות תקניות?`,L(c),w.map(x=>L(x)),ex),story,fig:[N,mA+" mA",cm+" cm",cm2+" cm²"]};
+}
+function method(){
+  const [f,t,g]=pick(FORM),name=s=>SYM.find(x=>x[0]===s)[1];
+  return mk(`נתונים ${name(g[0])} (${L(g[0])}) ו${name(g[1])} (${L(g[1])}). צריך למצוא ${name(t)} (${L(t)}). באיזו נוסחה תשתמש?`,L(f),FORM.filter(x=>x[0]!==f&&x[1]!==t).map(x=>L(x[0])),`בנוסחה ${L(f)} הנעלם הוא ${L(t)} ושני הגדלים האחרים נתונים.`);
+}
+/* full exercise: a chain of steps on one story */
+function full(){
+  const N=pick([100,200,400,500]),I=pick([.5,1,2,4]),cm=pick([20,25,40,50]),cm2=pick([4,5,8,10]),mWb=pick([.4,.5,.8,1,2]);
+  const l=cm/100,A=cm2*1e-4,Phi=mWb/1000,F=N*I,H=F/l,B=Phi/A;
+  const story=`על ליבה מגנטית שאורך המסלול בה ${L(cm+" cm")} ושטח החתך שלה ${L(cm2+" cm²")} מלופף סליל בן ${L(N)} ליפופים, שזורם בו זרם של ${L(I+" A")}. השטף המגנטי בליבה הוא ${L(mWb+" mWb")}. יש לחשב את הכוח המגנטו-מניע, את עוצמת השדה המגנטי ואת צפיפות השטף.`;
+  const fig=[N,I+" A",cm+" cm",cm2+" cm²"];
+  const data=(i,len,ar,p)=>L(`N=${N}, I=${i} A, l=${len} m, A=${ar} m², Φ=${p} Wb`);
+  const calc=(label,formula,sub,v,u)=>[
+    mk(`${label}: באיזו נוסחה משתמשים?`,L(formula),["F = N · I","F = N / I","H = F / l","H = F · l","B = Φ / A","B = Φ · A","R = F / Φ"].map(L),`הנוסחה היא ${L(formula)}.`),
+    mk(`${label}: מהי התוצאה?`,L(`${n(v)} ${u}`),[v*10,v/10,v*2,v/2,v*100].map(x=>L(`${n(x)} ${u}`)),`מציבים: ${L(`${sub} = ${n(v)} ${u}`)}.`)];
+  const steps=[mk("איזה רישום נתונים נכון (ביחידות תקניות)?",data(I,n(l),n(A),n(Phi)),[data(I,cm,n(A),n(Phi)),data(I,n(l),n(cm2/100),n(Phi)),data(I,n(l),n(A),mWb)],`${L(`${cm} cm = ${n(l)} m`)}, ${L(`${cm2} cm² = ${n(A)} m²`)}, ${L(`${mWb} mWb = ${n(Phi)} Wb`)}.`),
+    ...calc("כוח מגנטו-מניע F","F = N · I",`F = ${N} × ${I}`,F,"At"),
+    ...calc("עוצמת שדה H","H = F / l",`H = ${n(F)} / ${n(l)}`,H,"A/m"),
+    ...calc("צפיפות שטף B","B = Φ / A",`B = ${n(Phi)} / ${n(A)}`,B,"T")];
+  return steps.map((s,i)=>({...s,story,fig,step:`צעד ${i+1} מתוך ${steps.length}`}));
+}
+const LV=[["1. סימונים",symbols],["2. המרות",convert],["3. קריאת נתונים",reading],["4. בחירת נוסחה",method],["5. תרגיל מלא",full]];
+const GOAL=10;
+let S={lv:0,done:[0,0,0,0,0],first:[0,0,0,0,0]};
+try{const s=JSON.parse(localStorage.getItem("magnet"));if(s&&s.done)S=s}catch(e){}
+const save=()=>{try{localStorage.setItem("magnet",JSON.stringify(S))}catch(e){}};
+let Q,queue=[],tried=false,last="";
+const $=id=>document.getElementById(id);
+const figure=([N,I,len,A])=>`<svg viewBox="0 0 300 170" role="img" aria-label="שרטוט ליבה וסליל"><path fill="none" stroke="var(--iron)" stroke-width="24" d="M80 30H220V140H80Z"/><path fill="none" stroke="var(--accent)" stroke-width="4" d="M20 55H66L96 65L64 75L96 85L64 95L96 105L64 115H20"/><path fill="none" stroke="var(--fg)" stroke-dasharray="5 5" d="M80 30H220V140H80Z"/><text x="4" y="47">I=${I}</text><text x="4" y="135">N=${N}</text><text x="120" y="80">l=${len}</text><text x="120" y="104">A=${A}</text></svg>`;
+function header(){
+  $("levels").innerHTML=LV.map((l,i)=>`<button aria-pressed="${i===S.lv}" data-i="${i}">${l[0]}${S.done[i]>=GOAL?" ✓":""}</button>`).join("");
+  const d=S.done[S.lv];
+  $("stats").textContent=`נענו ברמה: ${d} · נכון בניסיון ראשון: ${S.first[S.lv]} · יעד: ${GOAL}`;
+  $("bar").firstChild.style.width=Math.min(100,d/GOAL*100)+"%";
+}
+function next(){
+  if(!queue.length){let r,k=0;do{r=LV[S.lv][1]()}while(!Array.isArray(r)&&r.q+r.c===last&&k++<9);queue=[].concat(r)}
+  Q=queue.shift();last=Q.q+Q.c;tried=false;
+  $("card").innerHTML=(Q.step?`<p class="step">${Q.step}</p>`:"")+(Q.story?`<p class="story">${Q.story}</p>${figure(Q.fig)}`:"")+`<p class="q">${Q.q}</p><div class="opts">${Q.o.map((o,i)=>`<button data-o="${i}">${o}</button>`).join("")}</div><div id="fb" aria-live="polite"></div>`;
+}
+$("levels").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.lv=+b.dataset.i;queue=[];save();header();next()};
+$("card").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.id==="next"){next();return}
+  if(Q.o[b.dataset.o]===Q.c){
+    b.classList.add("ok");document.querySelectorAll(".opts button").forEach(x=>x.disabled=true);
+    S.done[S.lv]++;if(!tried)S.first[S.lv]++;save();header();
+    $("fb").innerHTML=`<p><strong>נכון!</strong> ${Q.ex}</p>`+(S.done[S.lv]===GOAL&&S.lv<4?`<p>הגעת ליעד ברמה הזאת. אפשר לעבור לרמה ${S.lv+2} בכפתורים למעלה.</p>`:"")+`<button id="next">לשאלה הבאה</button>`;
+  }else{
+    tried=true;b.classList.add("bad");b.disabled=true;
+    $("fb").innerHTML=`<p><strong>לא מדויק, נסה שוב.</strong> רמז: ${Q.ex}</p>`;
+  }
+};
+$("sheet").innerHTML=SYM.map(s=>`<tr><td>${L(s[0])}</td><td>${s[1]}</td><td>${L(s[2])}</td></tr>`).join("")+["F = N · I","H = F / l","B = Φ / A","B = μ · H","R = F / Φ","R = l / (μ · A)"].map(f=>`<tr><td colspan="3">${L(f)}</td></tr>`).join("");
+header();next();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
