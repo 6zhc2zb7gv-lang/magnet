@@ -181,15 +181,18 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 
 <script type="module">
-import { initializeApp } from "https://gstatic.com";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://gstatic.com";
+const BASE = "https://www" + ".gstatic + ".com/firebasejs/10.12.2/";
+const { initializeApp } = await import(BASE + "firebase-app.js");
+const { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } = await import(BASE + "firebase-auth.js");
+const { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, collection } = await import(BASE + "firebase-firestore.js");
 
 const ADMIN_UID = "YOUR_ADMIN_UID";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBJbcpICcSRCrKpZFQYIQgazWUrnltjSrM",
-  authDomain: "https://firebaseapp.com",
+  authDomain: "magnet-e8d47." + "firebaseapp.com",
+
+  
   projectId: "magnet-e8d47",
   storageBucket: "magnet-e8d47.firebasestorage.app",
   messagingSenderId: "388230540740",
