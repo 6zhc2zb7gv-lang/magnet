@@ -1,23 +1,21 @@
 {
- "name": "מאמן מעגלים מגנטיים",
- "short_name": "מעגל מגנטי",
- "lang": "he",
- "dir": "rtl",
- "start_url": "./",
- "scope": "./",
- "display": "standalone",
- "background_color": "#10141b",
- "theme_color": "#10141b",
- "icons": [
-  {
-   "src": "icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png"
-  }
- ]
+  "name": "הנדסאי בכיס",
+  "short_name": "הנדסאי בכיס",
+  "description": "לימוד, תרגול, נוסחאון, מחשבוני כיס, לוח מרצה והגשות עבודה להנדסאי חשמל, בניין ואדריכלות.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1220",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

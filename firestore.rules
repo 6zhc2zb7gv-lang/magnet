@@ -1,0 +1,100 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return signedIn() && (
+        request.auth.token.email == 'zalaka@handasai.local'
+        || userDoc().role == 'admin'
+      );
+    }
+
+    function isApproved() {
+      return signedIn() && (isAdmin() || userDoc().approved == true);
+    }
+
+    function isLecturer() {
+      return isApproved() && (isAdmin() || userDoc().role == 'lecturer');
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin() || isLecturer());
+      allow create: if isAdmin() || (
+        signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == 'student'
+        && request.resource.data.approved == false
+      );
+      allow delete: if isAdmin();
+      allow update: if isAdmin() || (
+        signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['college'])
+      );
+    }
+
+    match /progress/{uid} {
+      allow read: if isApproved() && (request.auth.uid == uid || isLecturer());
+      allow create, update: if isApproved() && request.auth.uid == uid;
+      allow delete: if isAdmin();
+    }
+
+    match /custom_questions/{id} {
+      allow read: if isApproved();
+      allow create, update, delete: if isLecturer();
+    }
+
+    match /class_tasks/{id} {
+      allow read: if isApproved();
+      allow create, update, delete: if isLecturer();
+    }
+
+    match /subject_media/{id} {
+      allow read: if isApproved();
+      allow create, update, delete: if isLecturer();
+    }
+
+    match /assignments/{id} {
+      allow read: if isApproved();
+      allow create, update, delete: if isLecturer();
+    }
+
+    match /submissions/{subId} {
+      function assignData(aid) {
+        return get(/databases/$(database)/documents/assignments/$(aid)).data;
+      }
+
+      function beforeCutoff(aid) {
+        let a = assignData(aid);
+        return a.locked != true && request.time.toMillis() <= a.dueTs;
+      }
+
+      allow read: if isApproved() && (isLecturer() || resource.data.uid == request.auth.uid);
+
+      allow create: if isApproved()
+        && request.resource.data.uid == request.auth.uid
+        && subId == request.resource.data.assignId + '_' + request.auth.uid
+        && beforeCutoff(request.resource.data.assignId);
+
+      allow update: if isLecturer() || (
+        isApproved()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.assignId == resource.data.assignId
+        && request.resource.data.grade == resource.data.grade
+        && request.resource.data.comment == resource.data.comment
+        && beforeCutoff(resource.data.assignId)
+      );
+
+      allow delete: if isAdmin() || isLecturer();
+    }
+  }
+}

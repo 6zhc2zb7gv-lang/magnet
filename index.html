@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://*.cloudfunctions.net https://*.run.app https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
@@ -337,6 +337,56 @@ input{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px so
 .img-modal img{max-width:100%;max-height:78vh;border-radius:12px;object-fit:contain;background:#fff}
 .img-modal p{color:#f8fafc;margin:0;text-align:center;font-size:.92rem;max-width:600px}
 .img-modal button{background:#1e293b;color:#fff;border:1px solid #475569;border-radius:99px;padding:7px 18px;font:inherit;cursor:pointer}
+.college-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:.86rem}
+.college-bar button{background:var(--bg);color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:4px 11px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.rev-btn{background:var(--bg);color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.rev-btn[aria-pressed="true"]{background:rgba(245,158,11,.18);color:#d97706;border-color:#f59e0b}
+.prof-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.prof-card h3{margin:0 0 10px;font-size:.98rem;color:var(--accent)}
+.prof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+@media(max-width:480px){.prof-grid{grid-template-columns:repeat(2,1fr)}}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:.84rem;flex-wrap:wrap}
+.hist-row b{font-size:.86rem}
+.future-tracks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ft-chip{font-size:.76rem;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px dashed var(--line);color:var(--mute)}
+
+.study-hero.ai{border-color:rgba(139,92,246,.38);background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(59,130,246,.08))}
+.study-hero.ai .ic{background:rgba(139,92,246,.18);color:#8b5cf6}
+.ai-chat{display:flex;flex-direction:column;gap:10px;max-height:54vh;overflow-y:auto;padding:4px 2px 10px;margin:10px 0}
+.ai-msg{max-width:92%;padding:12px 14px;border-radius:14px;font-size:14.5px;line-height:1.58;border:1px solid var(--line);word-wrap:break-word}
+.ai-msg.user{align-self:flex-start;background:var(--accent);color:#fff;border-color:transparent;border-bottom-right-radius:4px}
+.ai-msg.bot{align-self:flex-end;width:100%;max-width:100%;background:var(--card);color:var(--fg);border-bottom-left-radius:4px}
+.ai-step{padding:7px 11px;margin:5px 0;border-right:3px solid var(--accent);background:var(--bg);border-radius:6px;font-size:14px;direction:rtl;unicode-bidi:plaintext;text-align:right}
+.ai-ans{margin-top:8px;padding:8px 12px;border-radius:10px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);font-weight:700}
+.ai-tip{margin-top:6px;font-size:12.5px;color:var(--mute)}
+.ai-eq{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;padding:1px 6px;border-radius:6px;background:rgba(125,125,125,.14);margin:0 2px}
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ai-chip{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.ai-chip:hover{border-color:var(--accent)}
+.ai-input-bar{display:flex;gap:8px;margin-top:8px}
+.ai-input-bar input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
+.ai-cfg{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:13px}
+.ai-cfg summary{cursor:pointer;color:var(--mute);font-weight:600}
+.ai-ask-btn{margin-top:8px;background:rgba(139,92,246,.14);color:var(--fg);border:1px solid rgba(139,92,246,.4);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+
+.stu-search{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;margin:6px 0 12px}
+.stu-folder{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.stu-folder summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.stu-folder summary::-webkit-details-marker{display:none}
+.stu-folder-title{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.stu-folder-title span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stu-folder-pct{font-size:15px;font-weight:800;color:var(--accent);flex-shrink:0}
+.stu-folder-body{padding:0 14px 14px;border-top:1px solid var(--line)}
+.stu-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13.5px;margin:12px 0;padding:10px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.stu-meta b{color:var(--mute);font-weight:600;display:block;font-size:11.5px}
+.stu-track-box{margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.stu-track-hdr{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;margin-bottom:6px}
+.stu-sub-row{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:5px 0}
+.stu-sub-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stu-pct-bar{width:90px;height:7px;border-radius:999px;background:rgba(125,125,125,.2);overflow:hidden;flex-shrink:0}
+.stu-pct-fill{height:100%;background:var(--accent);border-radius:999px}
+.stu-pct-val{width:36px;text-align:left;font-weight:700;flex-shrink:0;font-variant-numeric:tabular-nums}
+@media(max-width:460px){.stu-meta{grid-template-columns:1fr}.stu-pct-bar{width:64px}}
 </style>
 </head>
 <body>
@@ -354,6 +404,7 @@ input{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px so
 <section id="lecturer" hidden></section>
 <section id="assigns" hidden></section>
 <section id="substudy" hidden></section>
+<section id="profile" hidden></section><section id="aitutor" hidden></section>
 <section id="home" hidden></section>
 <section id="folder" hidden></section>
 <section id="study" hidden></section>
@@ -1270,7 +1321,7 @@ const FIREBASE_CONFIG={
   appId:"1:388230540740:web:3076e6dfbecc2672744891",
   measurementId:"G-YXGP6XZHRN"
 };
-const ADMIN_EMAIL="zalaka205@gmail.com";
+const ADMIN_EMAIL="zalaka@handasai.local";       // האימייל או שם המשתמש של המנהל (למשל: "admin@handasai.local")
 const AUTH_DOMAIN="handasai.local"; // סיומת פנימית למשתמשים שנכנסים עם שם משתמש בלבד
 const toEmail=u=>{const s=(u||"").trim().toLowerCase();return s.includes("@")?s:s+"@"+AUTH_DOMAIN};
 const isAdmin=u=>!!u&&(!!ADMIN_EMAIL&&u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase());
@@ -1381,13 +1432,13 @@ async function loadClassTasks(){
 }
 let user=null,fdb=null,secondaryApp=null,guest=false,SK="magnet",timer;
 const norm=o=>{
-  const r={s:0,l:0,done:{},first:{},best:{},days:0,last:""};
+  const r={s:0,l:0,done:{},first:{},best:{},days:0,last:"",review:[],history:[],exams:[],college:""};
   if(!o||!o.done)return r;
   if(Array.isArray(o.done)){
     o.done.forEach((v,i)=>{r.done["0-"+i]=v;r.first["0-"+i]=(o.first||[])[i]||0});
     return r;
   }
-  return Object.assign(r,o,{best:o.best||{},days:o.days||0,last:o.last||""});
+  return Object.assign(r,o,{best:o.best||{},days:o.days||0,last:o.last||"",review:Array.isArray(o.review)?o.review:[],history:Array.isArray(o.history)?o.history:[],exams:Array.isArray(o.exams)?o.exams:[],college:o.college||""});
 };
 const readLocal=k=>{try{return norm(JSON.parse(localStorage.getItem(k)))}catch(e){return norm(null)}};
 const mx=(a,b)=>{const r={...a};for(const k in b)r[k]=Math.max(r[k]||0,b[k]);return r};
@@ -1681,11 +1732,11 @@ function submitOpen(){
     save();head();
     const now=stage(dn(S.s,S.l)),up=now>before;
     const upMsg=up?(now>=3?`<p class="up">סיימת את כל השלבים בנושא! ★★★</p>`:`<p class="up">עברת לשלב ${now+1} ${"★".repeat(now)}</p>`):"";
-    $("fb").innerHTML=`<div class="fb-box ok"><p><strong>נכון!</strong> התוצאה המדויקת: ${Q.c}. ${Q.ex}</p>${upMsg}</div><button id="next" data-a="next">לשאלה הבאה</button>`;
+    $("fb").innerHTML=`<div class="fb-box ok"><p><strong>נכון!</strong> התוצאה המדויקת: ${Q.c}. ${Q.ex}</p>${upMsg}</div><div class="btns" style="margin-top:8px"><button id="next" data-a="next">לשאלה הבאה</button><button type="button" class="ai-ask-btn" style="margin-top:0" data-a="askAiQ">הסבר שלב אחר שלב (AI)</button></div>`;
   }else{
     if(!tried)missed.push({...Q,retry:false});
     tried=true;run=0;
-    $("fb").innerHTML=`<div class="fb-box bad"><p><strong>לא מדויק, נסה שוב.</strong> רמז: ${Q.ex}</p></div>`;
+    $("fb").innerHTML=`<div class="fb-box bad"><p><strong>לא מדויק, נסה שוב.</strong> רמז: ${Q.ex}</p><button type="button" class="ai-ask-btn" data-a="askAiQ">עזרה ממורה AI שלב אחר שלב</button></div>`;
     inp.select();
   }
 }
@@ -1695,7 +1746,7 @@ let view="home",Q,queue=[],missed=[],since=0,tried=false,last="",run=0,exam=null
 function show(v){
   view=v;resetConfirm=false;
   if(v!=="play"&&mockTimer){clearInterval(mockTimer);mockTimer=null}
-  ["home","folder","study","formulas","calc","play","auth","admin","lecturer","assigns","substudy"].forEach(x=>$(x).hidden=x!==v);
+  ["home","folder","study","formulas","calc","play","auth","admin","lecturer","assigns","substudy","profile","aitutor"].forEach(x=>$(x).hidden=x!==v);
   $("sheetbox").hidden=!(v==="folder"||v==="play");
   $("guestBar").hidden=!(guest&&(v==="home"||v==="folder"||v==="study"||v==="formulas"||v==="calc"||v==="play"));
   if(v==="folder"||v==="play"){
@@ -2338,6 +2389,7 @@ function subStudyView(si){
       <button class="back" data-a="home">→ כל המקצועות</button>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="back" data-a="folder" data-i="${si}">מעבר לשאלות ותרגול ←</button>
+        <button type="button" class="rev-btn" data-a="toggleRev" data-tr="${activeTrack}" data-i="${si}" data-stay="substudy" aria-pressed="${isMarkedReview(activeTrack,si)}">${isMarkedReview(activeTrack,si)?"★ מסומן לחזרה":"☆ סמן לחזרה"}</button>
         <button class="back" type="button" onclick="window.print()">הדפס / PDF</button>
       </div>
     </div>
@@ -2768,12 +2820,491 @@ function setTrack(t){
 const tk=(s,l)=>TRACKS[activeTrack].prefix+s+"-"+l;
 const bk=s=>TRACKS[activeTrack].prefix+s;
 
+const COLLEGES=["המכללה למינהל","אורט","שנקר","עמל","אפקה","אריאל — הנדסאים","המכללה הטכנולוגית באר שבע","המכללה הטכנולוגית נוף הגליל","תל-חי — הנדסאים","אחר"];
+const FUTURE_TRACKS=["הנדסאי תוכנה","הנדסאי מכטרוניקה","הנדסאי מכונות","הנדסאי אלקטרוניקה","הנדסאי תעשייה וניהול"];
+function getCollege(){return (S&&S.college)||localStorage.getItem("handasai_college")||""}
+async function setCollege(val){
+  const v=String(val||"").trim();
+  if(!v)return;
+  S.college=v;
+  try{localStorage.setItem("handasai_college",v)}catch(e){}
+  save();
+  if(fdb&&user&&!guest){try{await fdb.doc("users/"+user.uid).update({college:v})}catch(e){}}
+}
+function revKey(tr,si){return (tr||activeTrack)+":"+(+si)}
+function isMarkedReview(tr,si){return Array.isArray(S.review)&&S.review.includes(revKey(tr,si))}
+function toggleReview(tr,si){
+  const k=revKey(tr,si);
+  if(!Array.isArray(S.review))S.review=[];
+  if(S.review.includes(k))S.review=S.review.filter(x=>x!==k);
+  else S.review.unshift(k);
+  logHistory("סימון לחזרה",`${TRACK_NAMES[tr||activeTrack]||""} · ${((TRACKS[tr||activeTrack]||{}).sub||SUB)[+si]?.[0]||""}`,S.review.includes(k)?"סומן ★":"הוסר");
+  save();
+}
+function logHistory(type,title,result=""){
+  if(!Array.isArray(S.history))S.history=[];
+  const now=new Date(),p=n=>String(n).padStart(2,"0");
+  const stamp=`${p(now.getDate())}/${p(now.getMonth()+1)} ${p(now.getHours())}:${p(now.getMinutes())}`;
+  S.history.unshift({type,title,result,stamp,track:activeTrack});
+  if(S.history.length>25)S.history=S.history.slice(0,25);
+}
+
+const AI_ENDPOINT=""; // אופציונלי: כתובת שרת Proxy מאובטחת (למשל Firebase Function / Cloudflare Worker) ללא חשיפת מפתח API
+let aiMsgs=[],aiBusy=false;
+const AI_QUICK={
+  elec:["V=230 R=10 כמה זרם?","P=2000 V=230 כמה זרם?","נגדים במקביל 10 ו-10","הסבר חוק אוהם שלב אחר שלב"],
+  build:["בטון 10 על 5 עובי 0.2","מאמץ F=200 A=0.05","מומנט קורה L=4 q=10","הסבר ההבדל בין בטון לברזל"],
+  arch:["קנה מידה 1:50 מדדתי 8 ס\"מ","מדרגות גובה 300","רמפה גובה 0.6","תאורה שטח 20 lux 300"]
+};
+function aiEndpointUrl(){
+  try{const u=localStorage.getItem("handasai_ai_url")||"";return safeUrl(u)||AI_ENDPOINT}catch(e){return AI_ENDPOINT}
+}
+function aiFmtNum(n){return Math.abs(n)>=100?n.toFixed(1).replace(/\.0$/,""):n.toFixed(3).replace(/\.?0+$/,"")}
+function aiPlain(s){
+  return String(s==null?"":s)
+    .replace(/<br\s*\/?>/gi," ")
+    .replace(/<[^>]+>/g,"")
+    .replace(/\s+/g," ")
+    .trim();
+}
+function aiFmtRich(s){
+  const parts=String(s||"").split(/(\[\[[^\]]+\]\])/g);
+  return parts.map(p=>{
+    if(p.startsWith("[[")&&p.endsWith("]]"))return `<bdi dir="ltr" class="ai-eq">${esc(p.slice(2,-2))}</bdi>`;
+    return esc(p);
+  }).join("");
+}
+function aiBuildHtml(res){
+  const steps=(res.steps||[]).map((s,i)=>`<div class="ai-step"><strong>שלב ${i+1}:</strong> ${aiFmtRich(s)}</div>`).join("");
+  const ans=res.answer?`<div class="ai-ans">${aiFmtRich(res.answer)}</div>`:"";
+  const tip=res.tip?`<div class="ai-tip">💡 ${aiFmtRich(res.tip)}</div>`:"";
+  return `<div style="margin-bottom:4px"><strong>${aiFmtRich(res.title||"פתרון שלב אחר שלב")}</strong></div>${steps}${ans}${tip}`;
+}
+function aiExtract(q,pats){
+  for(const pat of (Array.isArray(pats)?pats:[pats])){
+    const m=q.match(pat);
+    if(m)return parseFloat(m[1].replace(",","."));
+  }
+  return null;
+}
+function aiSafeCalc(expr){
+  const s=String(expr||"").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/,/g,".").replace(/\s+/g,"");
+  if(!/^[\d.+\-*/^()]+$/.test(s)||!/\d/.test(s)||!/[+\-*/^]/.test(s))return null;
+  let pos=0;
+  function parseExpr(){
+    let val=parseTerm();
+    while(pos<s.length&&(s[pos]==="+"||s[pos]==="-")){
+      const op=s[pos++],r=parseTerm();
+      val=op==="+"?val+r:val-r;
+    }
+    return val;
+  }
+  function parseTerm(){
+    let val=parsePow();
+    while(pos<s.length&&(s[pos]==="*"||s[pos]==="/")){
+      const op=s[pos++],r=parsePow();
+      if(op==="/"&&r===0)throw new Error("div0");
+      val=op==="*"?val*r:val/r;
+    }
+    return val;
+  }
+  function parsePow(){
+    let val=parseAtom();
+    if(pos<s.length&&s[pos]==="^"){pos++;val=Math.pow(val,parsePow())}
+    return val;
+  }
+  function parseAtom(){
+    if(s[pos]==="+"){pos++;return parseAtom()}
+    if(s[pos]==="-"){pos++;return -parseAtom()}
+    if(s[pos]==="("){pos++;const v=parseExpr();if(s[pos]!==")")throw new Error("paren");pos++;return v}
+    const m=s.slice(pos).match(/^\d+(?:\.\d+)?/);
+    if(!m)throw new Error("num");
+    pos+=m[0].length;
+    return parseFloat(m[0]);
+  }
+  try{
+    const v=parseExpr();
+    if(pos!==s.length||!isFinite(v))return null;
+    return v;
+  }catch(e){return null}
+}
+const AI_CONCEPTS=[
+  {keys:["קירכהוף","kcl","kvl","חוק הזרמים","חוק המתחים"],title:"חוקי קירכהוף (KCL ו-KVL)",steps:[
+    "חוק הזרמים (KCL — בצומת): סכום הזרמים הנכנסים לצומת שווה לסכום הזרמים היוצאים ממנו: [[Σ I_in = Σ I_out]].",
+    "חוק המתחים (KVL — בלולאה סגורה): סכום מקורות המתח והמפלים לאורך חוג סגור שווה לאפס: [[Σ V = 0]].",
+    "איך פותרים תרגיל? בוחרים כיווני זרם, כותבים משוואות צומת ולולאה, ופותרים את מערכת המשוואות."
+  ],answer:"טיפ: אם יצא זרם שלילי — הכיוון האמיתי פשוט הפוך לכיוון שסימנת!",tip:"אלה שניים מהחוקים הכי חשובים בתורת החשמל למה\"ט."},
+  {keys:["פחת","30ma","rcd","מפסק מגן"],title:"ממסר פחת (מפסק מגן זרם דלף)",steps:[
+    "ממסר הפחת משווה בכל רגע בין הזרם היוצא בפאזה (L) לבין הזרם החוזר באפס (N).",
+    "כאשר יש זליגה להארקה או התחשמלות, נוצר הפרש זרמים. כשהפער מגיע ל-[[30 mA]] (בביתי) הממסר מנתק מיד.",
+    "תפקידו להגן מפני התחשמלות (ולא מפני עומס יתר או קצר — לשם כך יש מא\"ז)."
+  ],answer:"רגישות תקנית להגנה מאדם: [[IΔn = 30 mA]]",tip:"בדיקת לחצן Test מומלצת פעם בחודש."},
+  {keys:["הארקה","tn-s","tn-c","tt","איפוס"],title:"הארקה ואיפוס (שיטות הגנה)",steps:[
+    "תפקיד ההארקה: להזרים זרם תקלה לאדמה כך שהמא\"ז יקפוץ מהר והמתח על גוף מתכתי יישאר בטוח.",
+    "בשיטת TN-S/TN-C-S (איפוס) מחברים את פה\"פ למוליך האפס של הרשת ליצירת עכבת לולאת תקלה נמוכה.",
+    "בשיטת TT מגנים באמצעות אלקטרודת הארקה מקומית + ממסר פחת מתאים."
+  ],answer:"כלל זהב: ככל שלולאת התקלה קטנה יותר — זרם הקצר גדול והניתוק מהיר יותר.",tip:"אל תשכח פס השוואת פוטנציאלים (פה\"פ) בבתים חדשים."},
+  {keys:["מא\"ז","מאז","עומס יתר","קצר","הבדל בין קצר"],title:"מא\"ז, עומס יתר וקצר",steps:[
+    "עומס יתר: צריכת זרם גבוהה מהנומינל לאורך זמן (למשל חיבור יותר מדי מכשירים) — מגינה עליו ההגנה התרמית (בי-מתכת).",
+    "קצר: מגע ישיר בין פאזה לאפס/הארקה, זרם עצום בבת אחת — מגינה עליו ההגנה המגנטית (סליל) בניתוק מיידי.",
+    "המא\"ז (מפסק אוטומטי זעיר) משלב את שתיהן במכשיר אחד."
+  ],answer:"תרמי = עומס יתר (איטי), מגנטי = קצר (מיידי).",tip:"אופיין C נפוץ בקווים רגילים; אופיין B לזרמי התנעה נמוכים."},
+  {keys:["בטון","ברזל","פלדה","זיון"],title:"ההבדל בין בטון לברזל (ובטון מזוין)",steps:[
+    "בטון: חזק מאוד **בלחיצה** (נשיאת עמודים ומשקלים), אבל חלש מאוד במתיחה ועלול להיסדק מיד.",
+    "ברזל/פלדת זיון: חזקה מאוד **במתיחה** (וגם בלחיצה, אך דקה ועלולה לקרוס ללא בטון).",
+    "בטון מזוין: משלב את שניהם — הבטון לוקח את הלחיצה ומגן על הברזל מחלודה ואש, והברזל לוקח את המתיחה."
+  ],answer:"בטון = לחיצה | ברזל = מתיחה",tip:"באזור תחתון של קורה פשוטה יש מתיחה — לכן שם מניחים את עיקר ברזל הזיון!"},
+  {keys:["גזירה","מומנט"],title:"ההבדל בין כוח גזירה (V) למומנט (M)",steps:[
+    "כוח גזירה ([[V]]): הכוח שמנסה לחתוך את הקורה לרוחב — בדרך כלל מקסימלי ליד הסמכים.",
+    "מומנט כפיפה ([[M]]): הפעולה שמכופפת את הקורה — בקורה סמוכה בעומס אחיד מקסימלי באמצע המפתח: [[M_max = q·L²/8]].",
+    "קשר מתמטי: [[V = dM/dx]], כלומר במקום שבו הגזירה מתאפסת המומנט מקסימלי!"
+  ],answer:"[[V_max = q·L/2]] | [[M_max = q·L²/8]]",tip:"זכור תמיד לסמן יחידות: גזירה ב-[[kN]], מומנט ב-[[kN·m]]."},
+  {keys:["ממ\"ד","ממד"],title:"עקרונות תכנון ממ\"ד",steps:[
+    "ממ\"ד מתוכנן כמרחב מוגן מקירות בטון מזוין רציפים היורדים עד ליסוד.",
+    "כולל דלת וחלון הדף תקניים, צינור אוורור/סינון, ומינימום שטח נטו (כ-9 מ\"ר בדירת מגורים תקנית).",
+    "במיקום תכנוני רצוי להציב אותו בצד מוגן וללא פתחים מיותרים הפונים לחזית חשופה."
+  ],answer:"עיקרון מרכזי: קירות בטון מזוין רציפים עד היסוד + דלת וחלון הדף תקניים.",tip:"שים לב לכיוון פתיחת דלת ממ\"ד (נפתחת החוצה כדי לא לחסום מסדרון)."},
+  {keys:["תב\"ע","תבע"],title:"מהי תב\"ע (תוכנית בניין עיר)?",steps:[
+    "תב\"ע היא מסמך סטטוטורי (מחייב כחוק) הקובע מה מותר לבנות בכל מגרש.",
+    "מורכבת משני חלקים עיקריים: **תשריט** (מפה צבעונית של ייעודי קרקע) ו**תקנון** (טקסט עם אחוזי בנייה, קווי בניין, גובה וקומות).",
+    "הגשת בקשה להיתר בנייה חייבת להתאים להוראות התב\"ע החלה על המגרש."
+  ],answer:"תב\"ע = תשריט + תקנון",tip:"אחוזי בנייה מותרים מחושבים ביחס לשטח המגרש נטו."},
+  {keys:["שנאי","טרנספורמטור"],title:"איך עובד שנאי (טרנספורמטור)?",steps:[
+    "שנאי משנה מתח חילופין (AC) בין שני סלילים (ראשוני ומשני) המחוברים מגנטית דרך ליבה.",
+    "יחס ההמרה נקבע לפי מספר הליפופים: [[V₁ / V₂ = N₁ / N₂ = I₂ / I₁]].",
+    "בשנאי אידיאלי ההספק נשמר: [[S₁ = S₂]]."
+  ],answer:"[[V₁ / V₂ = N₁ / N₂]]",tip:"שנאי לא עובד על מתח ישר (DC) — צריך שדה מגנטי משתנה!"},
+  {keys:["הספק"],title:"הספק חשמלי (P)",steps:[
+    "הספק חשמלי מודד את קצב צריכת או הפקת האנרגיה במעגל (כמה עבודה מתבצעת בשנייה).",
+    "יחידת המידה התקנית להספק פעיל היא **וואט** ([[W]]), ובמכשירים גדולים קילו-וואט ([[1 kW = 1000 W]]).",
+    "נוסחאות מרכזיות: [[P = V · I]] (ב-[[DC]]), [[P = V · I · cos φ]] (חד-פאזי [[AC]])."
+  ],answer:"יחידה: וואט ([[W]])",tip:"להספק מדומה היחידה היא [[VA]], ולהספק עיוור [[VAr]]."},
+  {keys:["מתח"],title:"מתח חשמלי (V / U)",steps:[
+    "מתח הוא הפרש הפוטנציאלים בין שתי נקודות — הכוח שדוחף את האלקטרונים לזרום במעגל.",
+    "יחידת המידה התקנית היא **וולט** ([[V]]). מתח הרשת החד-פאזי בישראל הוא [[230 V]] (תלת-פאזי [[400 V]])."
+  ],answer:"יחידה: וולט ([[V]])",tip:"מד מתח מחברים תמיד **במקביל** לצרכן."},
+  {keys:["זרם"],title:"זרם חשמלי (I)",steps:[
+    "זרם חשמלי הוא כמות המטען החשמלי שעוברת בחתך מוליך ביחידת זמן.",
+    "יחידת המידה התקנית היא **אמפר** ([[A]]). לפי חוק אוהם: [[I = V / R]]."
+  ],answer:"יחידה: אמפר ([[A]])",tip:"מד זרם מחברים תמיד **בטור** למוליך."},
+  {keys:["תדר"],title:"תדר (f)",steps:[
+    "תדר הוא מספר המחזורים השלמים של אות חילופין (AC) בשנייה אחת.",
+    "יחידת המידה התקנית היא **הרץ** ([[Hz]]). תדר רשת החשמל בישראל הוא [[50 Hz]]."
+  ],answer:"יחידה: הרץ ([[Hz]])",tip:"הקשר לזמן מחזור: [[f = 1 / T]]."},
+  {keys:["מקדם הספק","cos","כופל הספק"],title:"מקדם הספק (cos φ)",steps:[
+    "מקדם ההספק הוא היחס בין ההספק הפעיל ([[P]], בוואט) להספק המדומה ([[S]], ב-[[VA]]): [[cos φ = P / S]].",
+    "עומסים השראתיים (מנועים, נאונים) גורמים להספק עיוור ([[Q]]) ולהורדת [[cos φ]].",
+    "משפרים את [[cos φ]] על ידי חיבור סוללת קבלים במקביל לעומס."
+  ],answer:"[[P = V·I·cos φ]] (חד-פאזי) | [[P = √3·V·I·cos φ]] (תלת-פאזי)",tip:"ככל ש-[[cos φ]] קרוב יותר ל-1, הקו יעיל יותר והזרם קטן יותר."}
+];
+function aiSolveLocal(rawQ,ctx){
+  const q=String(rawQ||"").trim();
+  const ql=q.toLowerCase();
+  if(ctx&&ctx.q){
+    const cq=aiPlain(ctx.q),ce=aiPlain(ctx.ex),cc=ctx.c!=null?aiPlain(ctx.c):"";
+    const isHeb=/[\u0590-\u05FF]/.test(cc);
+    const isTheory=/(מייצג|מייצגת|יחידה|יחידת|הגדרה|מהו|מהי|מה ההבדל|תפקיד|למה|איזה|איזו|מתי|סמן|סימון)/.test(cq)||!/\d/.test(cq);
+    const steps=isTheory
+      ?[
+          `מה שואלים כאן? ${cq}`,
+          ce?`ההסבר: ${ce}`:"זהו מושג או סימון יסוד שחוזר בתרגילים ובמבחני מה\"ט — כדאי לזכור את המשמעות והיחידה שלו."
+        ]
+      :[
+          `נתוני השאלה: ${cq}`,
+          ce?`הנוסחה ודרך הפתרון: ${ce}`:"מזהים את הנתונים והיחידות ומציבים בנוסחה המתאימה מהנוסחאון.",
+          "מציבים ביחידות תקניות ובודקים שסדר הגודל של התוצאה הגיוני."
+        ];
+    return{
+      title:isTheory?"הסבר קצר וברור":"פתרון השאלה מהתרגול",
+      steps,
+      answer:cc?`תשובה נכונה: ${isHeb?cc:`[[${cc}]]`}`:"",
+      tip:isTheory?"כשתראה את הסימון או המושג הזה בשאלת חישוב — תוכל לזהות מיד איזה נתון הוא מייצג.":"נסה לפתור תרגיל דומה ללא רמז כדי לחזק את הזיכרון למה\"ט."
+    };
+  }
+  // 1. Only match concept cards when query is NOT clearly a numeric calculation
+  const hasCalcNums=(q.match(/\d+(?:[.,]\d+)?/g)||[]).length>=2;
+  if(!hasCalcNums){
+    for(const c of AI_CONCEPTS){
+      if(c.keys.some(k=>ql.includes(k)))return{title:c.title,steps:c.steps,answer:c.answer,tip:c.tip};
+    }
+  }
+  // 2. Direct safe arithmetic expression (e.g. "2+2", "230/10", "כמה זה 15*4")
+  const mathPart=q.replace(/כמה\s*(?:זה|הם|יוצא)|חשב|פתור|שווה|סכום|תוצאה|\?/g,"").trim();
+  const calcVal=aiSafeCalc(mathPart);
+  if(calcVal!=null){
+    return{
+      title:"חישוב ישיר",
+      steps:[`הביטוי שזוהה: [[${mathPart}]].`,`מחשבים לפי סדר פעולות חשבון (סוגריים ← חזקות ← כפל וחילוק ← חיבור וחיסור).`],
+      answer:`תוצאה: [[${aiFmtNum(calcVal)}]]`,
+      tip:"אפשר לשלוח לי גם תרגילי הנדסה עם נתונים כמו [[V=230 R=10]] או [[230V 10A]]."
+    };
+  }
+  const nums=(q.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>parseFloat(x.replace(",",".")));
+  // 3. Extract electrical quantities (supports BOTH prefix "V=230" and suffix "230V")
+  const v=aiExtract(q,[/(?<![0-9a-zA-Z])[vV]\s*=\s*(\d+(?:[.,]\d+)?)/,/(\d+(?:[.,]\d+)?)\s*(?:[vV](?![a-zA-Z=])(?!\s*=)|וולט)/,/(?:מתח\s*(?:של\s*)?)(\d+(?:[.,]\d+)?)/]);
+  const r=aiExtract(q,[/(?<![0-9a-zA-Z])[rR]\s*=\s*(\d+(?:[.,]\d+)?)/,/(\d+(?:[.,]\d+)?)\s*(?:Ω|ohm|אוהם)/i,/(?:התנגדות\s*(?:של\s*)?)(\d+(?:[.,]\d+)?)/]);
+  const iVal=aiExtract(q,[/(?<![0-9a-zA-Z])[iI]\s*=\s*(\d+(?:[.,]\d+)?)/,/(\d+(?:[.,]\d+)?)\s*(?:[aA](?![a-zA-Z=])(?!\s*=)|אמפר)/,/(?:זרם\s*(?:של\s*)?)(\d+(?:[.,]\d+)?)/]);
+  let p=aiExtract(q,[/(?<![0-9a-zA-Z])[pP]\s*=\s*(\d+(?:[.,]\d+)?)/,/(\d+(?:[.,]\d+)?)\s*(?:[wW](?![a-zA-Z=])(?!\s*=)|וואט)/,/(?:הספק\s*(?:של\s*)?)(\d+(?:[.,]\d+)?)/]);
+  const kw=aiExtract(q,/(\d+(?:[.,]\d+)?)\s*(?:kw|קילו.?וואט)/i);
+  if(p==null&&kw!=null)p=kw*1000;
+
+  if(p!=null&&v!=null&&v>0){
+    const I=p/v,R=v/I;
+    return{title:"חישוב זרם והתנגדות מהספק ומתח",steps:[`נתונים: [[P = ${p} W]], [[V = ${v} V]].`,`נוסחת הספק חד-פאזית: [[P = V · I  ⇒  I = P / V]].`,`הצבה: [[I = ${p} / ${v} = ${aiFmtNum(I)} A]].`,`התנגדות שקולה לפי חוק אוהם: [[R = V / I = ${aiFmtNum(R)} Ω]].`],answer:`זרם נצרך: [[${aiFmtNum(I)} A]]`,tip:"במעגל תלת-פאזי מכפילים את המתח ב-[[√3 · cos φ]]."};
+  }
+  if(v!=null&&iVal!=null&&ql.includes("הספק")){
+    const calcP=v*iVal;
+    return{title:"חישוב הספק חשמלי",steps:[`נתונים: [[V = ${v} V]], [[I = ${iVal} A]].`,`נוסחה: [[P = V · I]].`,`הצבה: [[P = ${v} · ${iVal} = ${aiFmtNum(calcP)} W]].`],answer:`הספק: [[${aiFmtNum(calcP)} W]] ([[${aiFmtNum(calcP/1000)} kW]])`,tip:"לפני בחירת מא\"ז או חתך כבל בודקים גם [[cos φ]] ואורך קו."};
+  }
+  if(v!=null&&r!=null&&r>0){
+    const I=v/r,P=v*I;
+    return{title:"חוק אוהם — מציאת זרם והספק",steps:[`נתונים: [[V = ${v} V]], [[R = ${r} Ω]].`,`נוסחה: [[I = V / R]].`,`הצבה: [[I = ${v} / ${r} = ${aiFmtNum(I)} A]].`,`הספק מתפתח: [[P = V · I = ${aiFmtNum(P)} W]].`],answer:`זרם: [[${aiFmtNum(I)} A]]`,tip:"ודא שהמתח בוולט (V) וההתנגדות באוהם (Ω) לפני ההצבה."};
+  }
+  if(v!=null&&iVal!=null&&iVal>0){
+    const R=v/iVal,P=v*iVal;
+    return{title:"חוק אוהם והספק — מציאת התנגדות והספק",steps:[`נתונים: [[V = ${v} V]], [[I = ${iVal} A]].`,`מציאת התנגדות: [[R = V / I = ${v} / ${iVal} = ${aiFmtNum(R)} Ω]].`,`מציאת הספק: [[P = V · I = ${v} · ${iVal} = ${aiFmtNum(P)} W]].`],answer:`הספק: [[${aiFmtNum(P)} W]] · התנגדות: [[${aiFmtNum(R)} Ω]]`,tip:"אם הזרם במיליאמפר (mA), חלק קודם ב-1000."};
+  }
+  if(iVal!=null&&r!=null){
+    const V=iVal*r,P=iVal*iVal*r;
+    return{title:"חוק אוהם — מציאת מתח והספק",steps:[`נתונים: [[I = ${iVal} A]], [[R = ${r} Ω]].`,`נוסחה: [[V = I · R]].`,`הצבה: [[V = ${iVal} · ${r} = ${aiFmtNum(V)} V]].`,`הספק: [[P = I² · R = ${aiFmtNum(P)} W]].`],answer:`מתח: [[${aiFmtNum(V)} V]]`,tip:"המתח נמדד במקביל לצרכן, הזרם נמדד בטור."};
+  }
+  if(ql.includes("אוהם")){
+    return{title:"הסבר חוק אוהם",steps:["הקשר הבסיסי בין מתח ([[V]]), זרם ([[I]]) והתנגדות ([[R]]) הוא [[V = I · R]].","למציאת זרם: [[I = V / R]]. למציאת התנגדות: [[R = V / I]].","הגדלת המתח מעלה את הזרם; הגדלת ההתנגדות מקטינה את הזרם."],answer:"דוגמה: רשום [[V=230 R=10]] ואפתור לך עם הצבה מלאה!",tip:"זכור את משולש אוהם: V למעלה, I ו-R למטה."};
+  }
+  if((ql.includes("מקביל")||ql.includes("מקבילי"))&&nums.length>=2){
+    const rs=(ql.match(/\d+\s+נגד/)&&nums.length>=3)?nums.slice(1):nums;
+    const valid=rs.filter(x=>x>0);
+    if(valid.length>=2){
+      const inv=valid.reduce((s,x)=>s+1/x,0);
+      const Req=1/inv;
+      return{title:`חישוב ${valid.length} נגדים במקביל`,steps:[`נתונים: [[${valid.map((x,i)=>`R${i+1}=${x}Ω`).join(", ")}]].`,`נוסחה: [[1 / R_eq = ${valid.map((_,i)=>`1/R${i+1}`).join(" + ")}]].`,`הצבה: [[1 / R_eq = ${valid.map(x=>`1/${x}`).join(" + ")} = ${aiFmtNum(inv)}  ⇒  R_eq = ${aiFmtNum(Req)} Ω]].`],answer:`התנגדות שקולה: [[${aiFmtNum(Req)} Ω]]`,tip:"בחיבור מקבילי ההתנגדות השקולה תמיד קטנה מהנגד הקטן ביותר!"};
+    }
+  }
+  if((ql.includes("טורי")||ql.includes("בטור"))&&nums.length>=2){
+    const rs=(ql.match(/\d+\s+נגד/)&&nums.length>=3)?nums.slice(1):nums;
+    if(rs.length>=2){
+      const sum=rs.reduce((a,b)=>a+b,0);
+      return{title:`חישוב ${rs.length} נגדים בטור`,steps:[`נתונים: [[${rs.map((n,i)=>`R${i+1}=${n}Ω`).join(", ")}]].`,`נוסחה: [[R_eq = R₁ + R₂ + ...]].`,`חיבור: [[${rs.join(" + ")} = ${aiFmtNum(sum)} Ω]].`],answer:`התנגדות שקולה: [[${aiFmtNum(sum)} Ω]]`,tip:"בחיבור טורי הזרם זהה בכל הנגדים והמתחים מתחלקים."};
+    }
+  }
+  if(ql.includes("בטון")&&nums.length>=3){
+    const L=nums[0],W=nums[1],H=nums[2];
+    const vol=L*W*H,volLoss=vol*1.05;
+    return{title:"חישוב נפח בטון",steps:[`נתונים: אורך=[[${L} m]], רוחב=[[${W} m]], עובי=[[${H} m]].`,`נוסחה: [[V = L · W · H]].`,`הצבה: [[${L} · ${W} · ${H} = ${aiFmtNum(vol)} m³]].`,`כולל פחת מומלץ 5%: [[${aiFmtNum(volLoss)} m³]].`],answer:`נפח תאורטי: [[${aiFmtNum(vol)} m³]] (להזמנה: ~[[${aiFmtNum(volLoss)} m³]])`,tip:"תמיד המר ס\"מ למטרים לפני ההכפלה (למשל 20 ס\"מ = 0.2 מ׳)."};
+  }
+  if((ql.includes("מאמץ")||ql.includes("לחץ"))&&nums.length>=2){
+    const F=aiExtract(q,/(?:F\s*=?\s*|כוח\s*)(\d+(?:[.,]\d+)?)/)??nums[0];
+    const A=aiExtract(q,/(?:A\s*=?\s*|שטח\s*)(\d+(?:[.,]\d+)?)/)??nums[1];
+    if(A>0){
+      const sig=F/A;
+      return{title:"חישוב מאמץ צירי",steps:[`נתונים: [[F = ${F}]], [[A = ${A}]].`,`נוסחה: [[σ = F / A]].`,`הצבה: [[σ = ${F} / ${A} = ${aiFmtNum(sig)}]].`],answer:`מאמץ: [[${aiFmtNum(sig)}]]`,tip:"שים לב להתאמת יחידות: [[kN/m² = kPa]], [[N/mm² = MPa]]."};
+    }
+  }
+  if(ql.includes("מומנט")&&nums.length>=2){
+    const L=aiExtract(q,/(?:L\s*=?\s*|מפתח\s*)(\d+(?:[.,]\d+)?)/)??nums[0];
+    const Q=aiExtract(q,/(?:q\s*=?\s*|עומס\s*)(\d+(?:[.,]\d+)?)/)??nums[1];
+    const M=(Q*L*L)/8;
+    return{title:"מומנט מרבי בקורה סמוכה (עומס אחיד)",steps:[`נתונים: [[L = ${L} m]], [[q = ${Q} kN/m]].`,`נוסחה: [[M_max = q · L² / 8]].`,`הצבה: [[${Q} · ${L}² / 8 = ${aiFmtNum(M)} kN·m]].`],answer:`מומנט מרבי: [[${aiFmtNum(M)} kN·m]]`,tip:`כוח גזירה מרבי בסמכים: [[V_max = q·L/2 = ${aiFmtNum(Q*L/2)} kN]].`};
+  }
+  if(ql.includes("קנה מידה")&&nums.length>=3){
+    const sc=nums[1]>1?nums[1]:nums[0];
+    const cm=nums[nums.length-1];
+    const realM=(cm*sc)/100;
+    return{title:`המרת קנה מידה 1:${sc}`,steps:[`נתונים: קנה מידה [[1:${sc}]], מדידה בשרטוט [[${cm} cm]].`,`כל 1 ס\"מ בשרטוט שווה ל-[[${sc} cm]] ([[${aiFmtNum(sc/100)} m]]) במציאות.`,`חישוב: [[(${cm} · ${sc}) / 100 = ${aiFmtNum(realM)} m]].`],answer:`מידה במציאות: [[${aiFmtNum(realM)} m]]`,tip:"לבדיקה הפוכה: מידה במטרים כפול 100 חלקי קנה המידה."};
+  }
+  if(ql.includes("מדרג")&&nums.length>=1){
+    const H=nums[0]>20?nums[0]:nums[0]*100;
+    const n=Math.round(H/17);
+    const R=H/n;
+    const G=62-2*R;
+    return{title:"תכנון מהלך מדרגות (בלונדל)",steps:[`גובה קומה: [[H = ${aiFmtNum(H)} cm]].`,`מספר רומים מומלץ (כ-17 ס\"מ): [[n = ${n}]].`,`גובה רום מדויק: [[R = ${aiFmtNum(H)} / ${n} = ${aiFmtNum(R)} cm]].`,`שלח לפי בלונדל: [[G = 62 - 2·${aiFmtNum(R)} = ${aiFmtNum(G)} cm]].`],answer:`[[${n}]] רומים של [[${aiFmtNum(R)} cm]], שלח [[${aiFmtNum(G)} cm]]`,tip:"ודא ש-[[2R + G]] נמצא בטווח התקני 61–63 ס\"מ."};
+  }
+  if(ql.includes("רמפה")&&nums.length>=1){
+    const h=nums[0]>5?nums[0]/100:nums[0];
+    const minL=h/0.08;
+    return{title:"אורך רמפה נגישה (שיפוע 8%)",steps:[`הפרש גובה: [[h = ${aiFmtNum(h)} m]].`,`שיפוע תקני מרבי לרמפה נגישה: [[8% (0.08)]].`,`חישוב אורך אופקי מינימלי: [[L = ${aiFmtNum(h)} / 0.08 = ${aiFmtNum(minL)} m]].`],answer:`אורך מינימלי: [[${aiFmtNum(minL)} m]] (ללא פודסטים)`,tip:"חובה להוסיף פודסט כל 9 מ׳ אופקיים או 72 ס\"מ עלייה."};
+  }
+  if((ql.includes("lux")||ql.includes("לוקס")||ql.includes("תאורה"))&&nums.length>=2){
+    const A=nums[0],E=nums[1];
+    const lm=A*E;
+    return{title:"חישוב שטף אור נדרש (לומן)",steps:[`שטח: [[A = ${A} m²]], עוצמת הארה: [[E = ${E} lux]].`,`נוסחה: [[Φ = E · A]].`,`הצבה: [[${E} · ${A} = ${aiFmtNum(lm)} lm]].`],answer:`שטף אור נדרש: [[${aiFmtNum(lm)} lm]]`,tip:"בפרקטיקה מחלקים גם במקדם ניצול ומקדם תחזוקה ([[UF · MF]])."};
+  }
+  // 4. Smart fallback: search built-in STUDY cards of active track by keyword
+  const words=ql.split(/\s+/).filter(w=>w.length>=3);
+  if(typeof STUDY!=="undefined"&&Array.isArray(STUDY)&&words.length){
+    const trStudy=STUDY.filter(s=>!s.track||s.track===activeTrack);
+    let best=null,bestScore=0;
+    for(const item of trStudy){
+      const hay=(JSON.stringify(item)||"").toLowerCase();
+      let sc=0;for(const w of words)if(hay.includes(w))sc++;
+      if(sc>bestScore){bestScore=sc;best=item}
+    }
+    if(best&&bestScore>0){
+      const lines=Array.isArray(best.pts)?best.pts.slice(0,3):(best.desc?[best.desc]:[]);
+      if(lines.length){
+        return{
+          title:`מתוך חומר הלימוד: ${best.t||best.title||"הסבר"}`,
+          steps:lines.map(x=>typeof x==="string"?x:String(x.t||x.text||x)),
+          answer:"",
+          tip:"אפשר לחפש שאלה ממוקדת יותר או לפתוח את תיקיית חומר הלימוד המלאה."
+        };
+      }
+    }
+  }
+  return{
+    title:`לא זיהיתי את החישוב המדויק עדיין`,
+    steps:[
+      "אני פותר כרגע בצורה הטובה ביותר: חישובים חשבוניים (למשל [[230/10]]), נוסחאות הנדסה עם מספרים (למשל [[V=230 R=10]], [[230V 10A]], [[בטון 10 על 5 עובי 0.2]], [[מדרגות גובה 300]]) והסברי מושגים (קירכהוף, פחת, הארקה, בטון vs ברזל, מומנט, תב\"ע, ממ\"ד, שנאי, [[cos φ]]).",
+      "אם תרצה שאלות חופשיות לגמרי (כמו שיחה פתוחה עם Gemini/ChatGPT), פתח למטה את ״חיבור שרת AI חי״ והדבק כתובת Proxy."
+    ],
+    answer:"נסה ללחוץ על אחת מהדוגמאות למעלה!",
+    tip:"אפשר גם ללחוץ על «הסבר שלב אחר שלב (AI)» מתוך כל שאלה בתרגול."
+  };
+}
+async function askAiSubmit(presetText="",ctx=null){
+  const inp=$("aiIn");
+  const q=(presetText||(inp?inp.value:"")).trim();
+  if(!q||aiBusy)return;
+  if(inp)inp.value="";
+  aiMsgs.push({who:"user",text:q});
+  aiBusy=true;
+  renderAiTutor();
+  let html="";
+  const ep=aiEndpointUrl();
+  if(ep){
+    try{
+      const r=await fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,track:activeTrack,college:getCollege(),context:ctx||null})});
+      if(r.ok){
+        const d=await r.json();
+        if(d&&d.reply)html=esc(d.reply).replace(/\n/g,"<br>");
+        else if(d&&d.steps)html=aiBuildHtml(d);
+      }
+    }catch(e){}
+  }
+  if(!html)html=aiBuildHtml(aiSolveLocal(q,ctx));
+  aiMsgs.push({who:"bot",html});
+  aiBusy=false;
+  if(!guest)logHistory("מורה AI",q.slice(0,38),TRACK_NAMES[activeTrack]||"");
+  renderAiTutor();
+}
+function renderAiTutor(){
+  const tr=TRACKS[activeTrack]||TRACKS.elec;
+  const chips=(AI_QUICK[activeTrack]||AI_QUICK.elec).map(c=>`<button type="button" class="ai-chip" data-a="aiChip" data-q="${esc(c)}">${esc(c)}</button>`).join("");
+  const ep=aiEndpointUrl();
+  const chat=aiMsgs.length?aiMsgs.map(m=>m.who==="user"?`<div class="ai-msg user">${esc(m.text)}</div>`:`<div class="ai-msg bot">${m.html}</div>`).join(""):`<div class="ai-msg bot"><strong>שלום! אני המורה האישי שלך ל-${esc(tr.name)}.</strong><br>שאל אותי כל תרגיל, נוסחה או מושג ואפרק לך את הפתרון שלב אחר שלב. אפשר להתחיל מהדוגמאות למטה או מתוך כל שאלה בתרגול.</div>`;
+  $("aitutor").innerHTML=`<button class="back" data-a="home">→ כל התיקיות</button>
+    <h2>מורה AI אישי <span class="badge-stu">${esc(tr.name)}</span></h2>
+    <p class="mute" style="margin:2px 0 8px">פתרון והסבר תרגילים שלב אחר שלב · ${ep?"מחובר לשרת AI חי":"מצב מיידי מובנה (עובד ללא חיבור מפתח)"}</p>
+    <div class="ai-chips">${chips}</div>
+    <div class="ai-chat" id="aiChat">${chat}${aiBusy?'<div class="ai-msg bot">חושב ומכין פתרון שלב אחר שלב…</div>':""}</div>
+    <form class="ai-input-bar" id="aiForm">
+      <input id="aiIn" type="text" placeholder="כתוב תרגיל או שאלה..." autocomplete="off">
+      <button type="submit" class="pri">פתור</button>
+    </form>
+    <div class="btns" style="margin-top:8px">
+      <button type="button" data-a="aiClear">נקה שיחה</button>
+      <button type="button" data-a="formulas">פתח נוסחאון</button>
+      <button type="button" data-a="calc">מחשבון כיס</button>
+    </div>
+    <details class="ai-cfg">
+      <summary>חיבור שרת AI חי (אופציונלי — למתקדמים)</summary>
+      <p class="mute" style="margin:6px 0">לשמירה על אבטחה לא שומרים מפתח API בקוד האתר. אם הקמת שרת Proxy (למשל Firebase Function / Cloudflare Worker), הדבק את הכתובת כאן:</p>
+      <div class="ai-input-bar">
+        <input id="aiUrlIn" type="url" dir="ltr" placeholder="https://..." value="${esc(ep)}">
+        <button type="button" data-a="aiSaveUrl">שמור</button>
+      </div>
+    </details>`;
+  show("aitutor");
+  const ch=$("aiChat");if(ch)ch.scrollTop=ch.scrollHeight;
+  const fm=$("aiForm");
+  if(fm)fm.onsubmit=e=>{e.preventDefault();askAiSubmit()};
+}
+function aiTutorView(){renderAiTutor()}
+function profileView(msg="",isErr=false){
+  const td=totalDone(),acc=td?Math.round(totalFirst()/td*100)+"%":"—",st=curStreak(),op=Math.round(overallProg()*100);
+  const col=getCollege();
+  const colOpts=COLLEGES.map(c=>`<option value="${esc(c)}"${col===c?" selected":""}>${esc(c)}</option>`).join("");
+  const revList=(S.review||[]).map(k=>{
+    const [tr,siRaw]=k.split(":");const si=+siRaw;
+    const trObj=TRACKS[tr];const f=trObj&&trObj.sub&&trObj.sub[si];
+    if(!f)return"";
+    return `<div class="hist-row">
+      <span><b>${esc(f[0])}</b><br><small class="mute">${esc(trObj.name)}</small></span>
+      <div style="display:flex;gap:6px">
+        <button class="back" data-a="goRevStudy" data-tr="${esc(tr)}" data-i="${si}">חומר לימוד</button>
+        <button class="back" data-a="goRevFolder" data-tr="${esc(tr)}" data-i="${si}">תרגול</button>
+        <button class="danger" data-a="toggleRev" data-tr="${esc(tr)}" data-i="${si}" data-stay="profile" style="padding:4px 9px;font-size:.76rem">הסר</button>
+      </div>
+    </div>`;
+  }).filter(Boolean).join("");
+  const exList=(S.exams||[]).map(ex=>`<div class="hist-row">
+    <span><b>${esc(ex.title)}</b><br><small class="mute">${esc(ex.trackName||"")} · ${esc(ex.stamp||"")}</small></span>
+    <span class="${ex.pct>=70?"badge-ok":"badge-off"}">${ex.sc}/${ex.tot} (${ex.pct}%)</span>
+  </div>`).join("");
+  const hList=(S.history||[]).map(h=>`<div class="hist-row">
+    <span><b>${esc(h.type)}</b> — ${esc(h.title)}<br><small class="mute">${esc(h.stamp)}</small></span>
+    ${h.result?`<small style="color:var(--accent);font-weight:700">${esc(h.result)}</small>`:""}
+  </div>`).join("");
+  const progRows=SUB.map((f,i)=>{
+    const p=Math.round(fprog(i)*100);
+    return `<div style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:3px"><span>${esc(f[0])}</span><b>${p}%</b></div>
+      <div class="prog-mini" style="margin:0"><i style="width:${p}%"></i></div>
+    </div>`;
+  }).join("");
+  $("profile").innerHTML=`
+    <button class="back" data-a="home">→ חזרה למסך הראשי</button>
+    <h2>👤 אזור אישי</h2>
+    ${msg?`<p class="${isErr?"am":"ok-msg"}" role="alert">${esc(msg)}</p>`:""}
+    <div class="prof-grid">
+      <div class="stat-pill"><b>${op}%</b><span>התקדמות במסלול</span></div>
+      <div class="stat-pill"><b>${td}</b><span>תרגילים נכונים</span></div>
+      <div class="stat-pill"><b>${acc}</b><span>דיוק מניסיון ראשון</span></div>
+      <div class="stat-pill"><b>${st}</b><span>${st===1?"יום ברצף":"ימים ברצף"}</span></div>
+    </div>
+    <div class="prof-card">
+      <h3>מכללה ומסלול התמחות</h3>
+      <label for="profCollege" style="font-size:.84rem;display:block;margin-bottom:4px">היכן אני לומד/ת</label>
+      <select id="profCollege" style="width:100%;padding:10px;border-radius:10px;background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit;margin-bottom:8px">
+        <option value="">בחר מכללה…</option>${colOpts}
+      </select>
+      <div id="profColOtherWrap" style="${col&&!COLLEGES.includes(col)?"":"display:none;"}margin-bottom:8px">
+        <input id="profColOther" type="text" placeholder="הקלד שם מכללה…" value="${col&&!COLLEGES.includes(col)?esc(col):""}" style="width:100%;padding:9px;border-radius:10px;background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit">
+      </div>
+      <button class="pri" type="button" data-a="saveCollege" style="width:100%;margin-bottom:10px">שמור מכללה</button>
+      <label style="font-size:.84rem;display:block;margin-bottom:6px">מסלול התמחות פעיל</label>
+      <div class="track-bar" style="margin:0">${Object.values(TRACKS).map(t=>`<button type="button" class="track-btn" data-a="setTrackProf" data-t="${t.id}" aria-pressed="${activeTrack===t.id}"><span class="ti">${t.icon}</span><span>${t.name}</span></button>`).join("")}</div>
+      <div class="future-tracks">${FUTURE_TRACKS.map(x=>`<span class="ft-chip">${x} (בקרוב)</span>`).join("")}</div>
+    </div>
+    <div class="prof-card">
+      <h3>⭐ נושאים שסימנתי לחזרה (${(S.review||[]).length})</h3>
+      <div class="rows">${revList||'<p class="mute" style="margin:0">עדיין לא סימנת נושאים לחזרה. לחץ על הכפתור "★ סמן לחזרה" בתוך כל מקצוע.</p>'}</div>
+    </div>
+    <div class="prof-card">
+      <h3>📊 ציונים במבחנים (${(S.exams||[]).length})</h3>
+      <div class="rows">${exList||'<p class="mute" style="margin:0">עדיין לא השלמת מבחנים. כל מבחן מסכם או סימולציית מה"ט יישמרו כאן אוטומטית.</p>'}</div>
+    </div>
+    <div class="prof-card">
+      <h3>התקדמות לפי מקצוע (${esc(TRACKS[activeTrack].name)})</h3>
+      ${progRows}
+    </div>
+    <div class="prof-card">
+      <h3>🕒 היסטוריית לימוד</h3>
+      <div class="rows">${hList||'<p class="mute" style="margin:0">ההיסטוריה תתמלא אוטומטית כשתשלים תרגילים, מבחנים וסימונים לחזרה.</p>'}</div>
+    </div>`;
+  show("profile");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 function home(){
   if($("brandLogo")&&TRACKS[activeTrack])$("brandLogo").textContent=TRACKS[activeTrack].icon;
   const td=totalDone(),acc=td?Math.round(totalFirst()/td*100)+"%":"—",st=curStreak(),op=Math.round(overallProg()*100);
   $("home").innerHTML=`
     <div class="track-bar" role="tablist" aria-label="בחירת מגמת לימוד">
       ${Object.values(TRACKS).map(t=>`<button type="button" class="track-btn" data-a="setTrack" data-t="${t.id}" aria-pressed="${activeTrack===t.id}"><span class="ti">${t.icon}</span><span>${t.name}</span></button>`).join("")}
+    </div>
+    <div class="college-bar">
+      <span>🏫 ${getCollege()?"מכללה: <b>"+esc(getCollege())+"</b>":"בחר היכן אתה לומד (מכללת מינהל, אורט, שנקר ועוד)"}</span>
+      <button type="button" data-a="profile">${getCollege()?"אזור אישי":"בחר מכללה"}</button>
     </div>
     ${(()=>{
       const rel=classTasks.filter(t=>!t.track||t.track==="all"||t.track===activeTrack);
@@ -2808,6 +3339,11 @@ function home(){
         <span class="sh-txt"><b>מחשבון כיס · ${TRACKS[activeTrack].name}</b><span>${activeTrack==="elec"?"אוהם, מקביל, RLC, בסיסים ויחידות":activeTrack==="build"?"נפח בטון, מאמץ, קורות ומומנטים":"מדרגות, קנה מידה, lux ושיפוע רמפה"}</span></span>
         <span aria-hidden="true" style="color:var(--ok);font-weight:700">←</span>
       </button>
+      <button class="study-hero ai" data-a="aiTutor">
+        <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 16l.8 2 .8.8-.8.8-.8 2-.8-2-.8-.8.8-.8z"/></svg></span>
+        <span class="sh-txt"><b>מורה AI אישי</b><span>הסבר ופתרון תרגילים שלב אחר שלב</span></span>
+        <span aria-hidden="true" style="color:#8b5cf6;font-weight:700">←</span>
+      </button>
       <button class="study-hero mock" data-a="${guest?"goLogin":"startMock"}">
         <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span>
         <span class="sh-txt"><b>סימולציית מבחן מה"ט</b><span>${guest?"דורש התחברות":"20 שאלות · 20 דקות · דוח חולשות"}</span></span>
@@ -2836,7 +3372,7 @@ function folder(){
     <h2>${name}</h2>
     <p class="mute">${desc}</p>
     <span class="pb"><em style="width:${p}%"></em></span>
-    <div class="folder-meta"><small class="mute">${p}% הושלם</small><small class="mute">${lv.length} נושאים לתרגול</small></div>
+    <div class="folder-meta"><small class="mute">${p}% הושלם</small><button type="button" class="rev-btn" data-a="toggleRev" data-tr="${activeTrack}" data-i="${S.s}" data-stay="folder" aria-pressed="${isMarkedReview(activeTrack,S.s)}">${isMarkedReview(activeTrack,S.s)?"★ מסומן לחזרה":"☆ סמן לחזרה"}</button><small class="mute">${lv.length} נושאים לתרגול</small></div>
     <button type="button" class="mat-banner" data-a="subStudy" data-i="${S.s}">
       <span><b>📚 חומר הלימוד של ${name} — נפרד מהשאלות</b><small>סיכום מסודר, נוסחאות, טבלאות, שרטוטים ודוגמאות פתורות</small></span>
       <span aria-hidden="true" style="color:#0ea5e9;font-weight:700;font-size:1.1rem">←</span>
@@ -2924,11 +3460,11 @@ function answer(b){
     save();head();
     const now=stage(dn(S.s,S.l)),up=now>before;
     const upMsg=up?(now>=3?`<p class="up">סיימת את כל השלבים בנושא! ★★★</p>`:`<p class="up">עברת לשלב ${now+1} ${"★".repeat(now)}</p>`):"";
-    $("fb").innerHTML=`<div class="fb-box ok"><p><strong>נכון!</strong> ${Q.ex}</p>${upMsg}</div><button id="next" data-a="next">לשאלה הבאה</button>`;
+    $("fb").innerHTML=`<div class="fb-box ok"><p><strong>נכון!</strong> ${Q.ex}</p>${upMsg}</div><div class="btns" style="margin-top:8px"><button id="next" data-a="next">לשאלה הבאה</button><button type="button" class="ai-ask-btn" style="margin-top:0" data-a="askAiQ">הסבר שלב אחר שלב (AI)</button></div>`;
   }else{
     if(!tried)missed.push({...Q,retry:false});
     tried=true;run=0;b.classList.add("bad");b.disabled=true;
-    $("fb").innerHTML=`<div class="fb-box bad"><p><strong>לא מדויק, נסה שוב.</strong> רמז: ${Q.ex}</p></div>`;
+    $("fb").innerHTML=`<div class="fb-box bad"><p><strong>לא מדויק, נסה שוב.</strong> רמז: ${Q.ex}</p><button type="button" class="ai-ask-btn" data-a="askAiQ">עזרה ממורה AI שלב אחר שלב</button></div>`;
   }
 }
 
@@ -3188,7 +3724,18 @@ function examAnswer(b,ok){
 function examEnd(){
   if(mockTimer){clearInterval(mockTimer);mockTimer=null}
   const sc=exam.score,tot=exam.qs.length,isMock=!!exam.mock;
-  if(!isMock){const best=S.best[S.s];if(best==null||sc>best)S.best[S.s]=sc;save();}
+  if(!isMock){const best=S.best[S.s];if(best==null||sc>best)S.best[S.s]=sc;}
+  {
+    const now=new Date(),p2=n=>String(n).padStart(2,"0");
+    const stamp=`${p2(now.getDate())}/${p2(now.getMonth()+1)} ${p2(now.getHours())}:${p2(now.getMinutes())}`;
+    const title=isMock?'סימולציית מבחן מה"ט':`מבחן מסכם — ${SUB[S.s]?SUB[S.s][0]:"מקצוע"}`;
+    const pctNow=Math.round(sc/tot*100);
+    if(!Array.isArray(S.exams))S.exams=[];
+    S.exams.unshift({title,trackName:TRACKS[activeTrack].name,sc,tot,pct:pctNow,stamp});
+    if(S.exams.length>30)S.exams=S.exams.slice(0,30);
+    logHistory(isMock?"סימולציה":"מבחן",title,`${sc}/${tot} (${pctNow}%)`);
+    save();
+  }
   $("bar").firstChild.style.width="100%";
   $("stats").textContent="המבחן הסתיים";
   const pct=Math.round(sc/tot*100),pass=pct>=70;
@@ -3220,8 +3767,9 @@ document.querySelector("main").onclick=e=>{
   if(a==="toggleFav"){const k=b.dataset.n;if(fmFavs.has(k))fmFavs.delete(k);else fmFavs.add(k);saveFavs();return formulasView(($("fmQ")||{}).value||"")}
   if(a==="fmCat"){fmCat=b.dataset.c;return formulasView(($("fmQ")||{}).value||"")}
   if(a==="toggleAllStudy"){const ds=[...document.querySelectorAll("#studyList details")];const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);b.textContent=open?"סגור הכל":"פתח הכל";return}
+  if(a==="authTab"){authMode=b.dataset.m==="register"?"register":"login";return authView()}
   if(a==="login"||a==="register"||a==="reset"||a==="logout"||a==="refresh")return authAct(a);
-  if(a==="guest"){guest=true;$("acct").innerHTML=(!FIREBASE_CONFIG?'<button class="back" data-a="lecturer">לוח מרצה</button>':'')+'<button class="back" data-a="goLogin">כניסה</button>';return home()}
+  if(a==="guest"){guest=true;$("acct").innerHTML='<button class="back" data-a="profile">אזור אישי</button>'+(!FIREBASE_CONFIG?'<button class="back" data-a="lecturer">לוח מרצה</button>':'')+'<button class="back" data-a="goLogin">כניסה</button>';return home()}
   if(a==="goLogin"){guest=false;return authView()}
   if(a==="customLevel")return startCustomLevel();
   if(a==="admin")return adminView();
@@ -3238,6 +3786,29 @@ document.querySelector("main").onclick=e=>{
   if(a==="lectSetap")return lectSetApproved(b.dataset.id,b.dataset.v==="1");
   if(a==="assignsView")return studentAssignsView();
   if(a==="subStudy")return subStudyView(+b.dataset.i);
+  if(a==="profile")return profileView();
+  if(a==="aiTutor")return aiTutorView();
+  if(a==="aiChip")return askAiSubmit(b.dataset.q);
+  if(a==="aiClear"){aiMsgs=[];return renderAiTutor()}
+  if(a==="aiSaveUrl"){const u=(($("aiUrlIn")||{}).value||"").trim();try{if(!u)localStorage.removeItem("handasai_ai_url");else if(safeUrl(u))localStorage.setItem("handasai_ai_url",u)}catch(e){}return renderAiTutor()}
+  if(a==="askAiQ"){const qCtx=typeof Q!=="undefined"&&Q?{q:aiPlain(Q.q),c:Q.c!=null?aiPlain(Q.c):null,ex:aiPlain(Q.ex)}:null;aiTutorView();if(qCtx)return askAiSubmit("הסבר שלב אחר שלב: "+qCtx.q,qCtx);return}
+  if(a==="setTrackProf"){setTrack(b.dataset.t);return profileView("המסלול עודכן ל"+TRACKS[b.dataset.t].name+".")}
+  if(a==="saveCollege"){
+    const sel=($("profCollege")||{}).value||"";
+    const oth=(($("profColOther")||{}).value||"").trim();
+    const val=sel==="אחר"?oth:sel;
+    if(!val)return profileView("יש לבחור מכללה או להקליד את שמה.",true);
+    setCollege(val);
+    return profileView("המכללה נשמרה בהצלחה: "+val);
+  }
+  if(a==="toggleRev"){
+    toggleReview(b.dataset.tr,+b.dataset.i);
+    if(b.dataset.stay==="profile")return profileView();
+    if(b.dataset.stay==="substudy")return subStudyView(+b.dataset.i);
+    return folder();
+  }
+  if(a==="goRevStudy"){setTrack(b.dataset.tr);return subStudyView(+b.dataset.i)}
+  if(a==="goRevFolder"){setTrack(b.dataset.tr);S.s=+b.dataset.i;return folder()}
   if(a==="addAssign")return lectAddAssign();
   if(a==="delAssign")return lectDelAssign(b.dataset.id);
   if(a==="toggleAssignLock")return lectToggleAssignLock(b.dataset.id,b.dataset.v==="1");
@@ -3313,18 +3884,28 @@ const EM={
   "auth/user-not-found":"המשתמש לא נמצא.",
   "auth/user-disabled":"החשבון הושבת על ידי המנהל."
 };
-function authView(msg=""){
+let authMode="login",isRegistering=false;
+function authView(msg="",isOk=false){
   const missing=!FIREBASE_CONFIG;
+  const reg=authMode==="register";
+  const colOpts='<option value="">— בחר מכללה (אופציונלי) —</option>'+COLLEGES.filter(c=>c!=="אחר").map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")+'<option value="אחר">אחר</option>';
   $("auth").innerHTML=`<section class="card">
-    <h2>כניסה ל-הנדסאי בכיס</h2>
-    <p class="mute">הגישה למענה על שאלות ולשמירת התקדמות היא לבעלי משתמש וסיסמה שאושרו על ידי המנהל בלבד.</p>
+    <h2>${reg?"הרשמה ל-הנדסאי בכיס":"כניסה ל-הנדסאי בכיס"}</h2>
+    <div class="admin-tabs" style="margin:10px 0 14px">
+      <button type="button" data-a="authTab" data-m="login" aria-pressed="${!reg}">כניסה</button>
+      <button type="button" data-a="authTab" data-m="register" aria-pressed="${reg}">הרשמה חדשה</button>
+    </div>
+    <p class="mute">${reg?"בחר שם משתמש וסיסמה משלך. לאחר ההרשמה החשבון ימתין לאישור המנהל בלבד.":"הגישה למענה על שאלות ולשמירת התקדמות היא לבעלי משתמש וסיסמה שאושרו על ידי המנהל בלבד."}</p>
     ${missing?`<div class="cfg-warn"><strong>שימו לב:</strong> מפתחות <code>FIREBASE_CONFIG</code> עדיין לא הוגדרו בקובץ. בינתיים ניתן להיכנס במצב דפדוף בלבד.</div>`:""}
-    <label for="em">שם משתמש (או אימייל)</label>
+    ${reg?`<label for="regName">שם מלא (אופציונלי)</label><input id="regName" type="text" autocomplete="name" placeholder="למשל: יוסי כהן">`:""}
+    <label for="em">שם משתמש (באנגלית/מספרים, או אימייל)</label>
     <input id="em" type="text" autocomplete="username" autocapitalize="none" dir="ltr" placeholder="למשל: yossi">
-    <label for="pw">סיסמה</label>
-    <input id="pw" type="password" autocomplete="current-password" dir="ltr">
-    <p id="am" class="am" role="alert">${msg}</p>
-    <button data-a="login" class="pri" style="width:100%"${missing?" disabled":""}>כניסה</button>
+    <label for="pw">סיסמה${reg?" (לפחות 6 תווים)":""}</label>
+    <input id="pw" type="password" autocomplete="${reg?"new-password":"current-password"}" dir="ltr">
+    ${reg?`<label for="pw2">אימות סיסמה</label><input id="pw2" type="password" autocomplete="new-password" dir="ltr">
+    <label for="regCol">מכללה</label><select id="regCol" style="width:100%;padding:10px;border-radius:10px;background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit;margin-top:4px">${colOpts}</select>`:""}
+    <p id="am" class="${isOk?"ok-msg":"am"}" role="alert">${msg}</p>
+    <button data-a="${reg?"register":"login"}" class="pri" style="width:100%"${missing?" disabled":""}>${reg?"שלח בקשת הרשמה":"כניסה"}</button>
     <div class="auth-divider">או</div>
     <button data-a="guest" class="btn-ghost">המשך לדפדוף בלבד (ללא אפשרות לענות)</button>
   </section>`;
@@ -3361,6 +3942,36 @@ async function authAct(a){
       sessionStorage.removeItem("handasai_fails");
       sessionStorage.removeItem("handasai_lock");
       resetIdle();
+    }else if(a==="register"){
+      const un=raw.trim();
+      const pw2=($("pw2")||{}).value||"";
+      const nm=(($("regName")||{}).value||"").trim();
+      const col=(($("regCol")||{}).value||"").trim();
+      if(un.length<3||/\s/.test(un))return say("שם המשתמש חייב להכיל לפחות 3 תווים וללא רווחים.");
+      if(pw.length<6)return say("הסיסמה חייבת להכיל לפחות 6 תווים.");
+      if(pw!==pw2)return say("הסיסמאות אינן תואמות.");
+      const email=toEmail(un);
+      isRegistering=true;
+      try{
+        const cred=await au.createUserWithEmailAndPassword(email,pw);
+        const adm=isAdmin(cred.user);
+        await fdb.doc("users/"+cred.user.uid).set({
+          email,
+          username:un.toLowerCase().split("@")[0],
+          name:nm||un.split("@")[0],
+          college:col,
+          role:adm?"admin":"student",
+          track:"all",
+          approved:adm?true:false,
+          created:Date.now()
+        });
+        isRegistering=false;
+        if(adm)return check(cred.user);
+        waitView("בקשת ההרשמה שלך נשלחה בהצלחה! החשבון ממתין כעת לאישור המנהל בלבד. לאחר האישור תוכל ללחוץ על ״בדוק שוב״.");
+      }catch(regErr){
+        isRegistering=false;
+        throw regErr;
+      }
     }else if(a==="logout"){
       clearTimeout(idleTimer);
       await au.signOut();
@@ -3383,17 +3994,18 @@ async function authAct(a){
   }
 }
 async function check(u){
+  if(isRegistering)return;
   user=u;guest=false;
   try{
     const ref=fdb.doc("users/"+u.uid),d=await ref.get();
     const adm=isAdmin(u);
     if(!d.exists){
-      if(!adm)return waitView("המשתמש לא רשום כמשתמש מורשה. רק המנהל יכול להוסיף משתמשים.");
+      if(!adm)return waitView("בקשת ההרשמה טרם הושלמה או לא אושרה. הירשם דרך ״הרשמה חדשה״ והמתן לאישור המנהל בלבד.");
       await ref.set({email:u.email,username:u.email.split("@")[0],name:"מנהל",role:"admin",track:"all",approved:true,created:Date.now()});
       userRole="admin";userTrack="all";
     }else{
       const ud=d.data();
-      if(!ud.approved&&!adm)return waitView("החשבון הושבת או עדיין לא אושר על ידי המנהל.");
+      if(!ud.approved&&!adm)return waitView("החשבון שלך ממתין לאישור המנהל בלבד. לאחר שהמנהל יאשר אותך, לחץ ״בדוק שוב״.");
       userRole=adm?"admin":(ud.role||"student");
       userTrack=adm?"all":(ud.track||"all");
     }
@@ -3419,7 +4031,7 @@ async function check(u){
     resetIdle();
     S=m;try{localStorage.removeItem("magnet")}catch(e){}save();
     const lect=adm||userRole==="lecturer";
-    $("acct").innerHTML=(adm?'<button class="back" data-a="admin">ניהול</button>':'')+(lect?'<button class="back" data-a="lecturer">לוח מרצה</button>':'')+'<button class="back" data-a="logout">יציאה</button>';
+    $("acct").innerHTML='<button class="back" data-a="profile">אזור אישי</button>'+(adm?'<button class="back" data-a="admin">ניהול</button>':'')+(lect?'<button class="back" data-a="lecturer">לוח מרצה</button>':'')+'<button class="back" data-a="logout">יציאה</button>';
     home();
   }catch(e){
     waitView("לא הצלחנו להתחבר לשרת. בדוק חיבור ולחץ ״בדוק שוב״.");
@@ -3429,9 +4041,88 @@ async function adminView(msg="",isErr=false){
   if(!isAdmin(user))return home();
   const tabsHtml=`<div class="admin-tabs">
     <button type="button" data-a="admTab" data-t="users" aria-pressed="${adminTab==="users"}">משתמשים וגישה</button>
+    <button type="button" data-a="admTab" data-t="students" aria-pressed="${adminTab==="students"}">תיקיות סטודנטים</button>
     <button type="button" data-a="admTab" data-t="questions" aria-pressed="${adminTab==="questions"}">שאלות אישיות (${customQs.length})</button>
   </div>`;
-  if(adminTab==="questions"){
+  if(adminTab==="students"){
+    $("admin").innerHTML=`<button class="back" data-a="home">→ כל התיקיות</button>
+      <h2>תיקיות סטודנטים</h2>${tabsHtml}
+      <p class="mute" style="margin:4px 0 8px">תיקייה נפרדת לכל סטודנט — פרטים אישיים ואחוזי התקדמות בלבד.</p>
+      <input id="stuFolderSearch" class="stu-search" type="search" placeholder="חפש לפי שם, שם משתמש או מכללה...">
+      <div id="stuFoldersList"><p class="mute">טוען תיקיות סטודנטים…</p></div>`;
+    show("admin");
+    try{
+      const [uq,pq]=await Promise.all([fdb.collection("users").get(),fdb.collection("progress").get()]);
+      const progMap={};
+      pq.docs.forEach(d=>{try{progMap[d.id]=norm(JSON.parse((d.data()||{}).data||"{}"))}catch(e){progMap[d.id]=norm({})}});
+      const stu=uq.docs.map(d=>({id:d.id,...d.data()}))
+        .filter(u=>!(u.email&&ADMIN_EMAIL&&u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase())&&(u.role||"student")==="student")
+        .sort((a,b)=>(b.created||0)-(a.created||0));
+      const calcTrack=(p,trKey)=>{
+        const tr=TRACKS[trKey];
+        if(!tr||!Array.isArray(tr.sub))return{pct:0,subs:[]};
+        const subs=tr.sub.map((s,i)=>{
+          const total=s[1].length*20;
+          const got=s[1].reduce((a,_,l)=>a+Math.min((p.done[tr.prefix+i+"-"+l]||0),20),0);
+          return{name:s[0],pct:total?Math.round(got/total*100):0};
+        });
+        const pct=subs.length?Math.round(subs.reduce((a,x)=>a+x.pct,0)/subs.length):0;
+        return{pct,subs};
+      };
+      const fmtDate=ts=>{if(!ts)return"—";const d=new Date(ts),p2=n=>String(n).padStart(2,"0");return`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`};
+      const renderFolders=(qStr="")=>{
+        const needle=qStr.trim().toLowerCase();
+        const filtered=stu.filter(u=>!needle||[u.name,u.username,u.email,u.college].join(" ").toLowerCase().includes(needle));
+        if(!filtered.length){
+          $("stuFoldersList").innerHTML='<p class="mute">לא נמצאו סטודנטים תואמים.</p>';
+          return;
+        }
+        $("stuFoldersList").innerHTML=filtered.map(u=>{
+          const p=progMap[u.id]||norm({});
+          const trs=["elec","build","arch"].map(k=>({key:k,name:TRACKS[k].name,icon:TRACKS[k].icon,...calcTrack(p,k)}));
+          const allPct=Math.round(trs.reduce((a,x)=>a+x.pct,0)/trs.length);
+          const col=u.college||p.college||"לא נבחרה";
+          return `<details class="stu-folder">
+            <summary>
+              <span class="stu-folder-title">
+                <span aria-hidden="true">📁</span>
+                <span>${esc(u.name||u.username||u.email)}</span>
+              </span>
+              <span class="stu-folder-pct">${allPct}%</span>
+            </summary>
+            <div class="stu-folder-body">
+              <div class="stu-meta">
+                <div><b>שם מלא</b>${esc(u.name||"—")}</div>
+                <div><b>שם משתמש</b><span dir="ltr">${esc(u.username||u.email||"—")}</span></div>
+                <div><b>מכללה</b>${esc(col)}</div>
+                <div><b>סטטוס</b>${u.approved?"פעיל":"ממתין לאישור"}</div>
+                <div><b>תאריך הרשמה</b>${fmtDate(u.created)}</div>
+                <div><b>התקדמות כללית</b>${allPct}%</div>
+              </div>
+              ${trs.map(tr=>`<div class="stu-track-box">
+                <div class="stu-track-hdr">
+                  <span>${esc(tr.name)}</span>
+                  <span>${tr.pct}%</span>
+                </div>
+                ${tr.subs.map(s=>`<div class="stu-sub-row">
+                  <span class="stu-sub-name">${esc(s.name)}</span>
+                  <div class="stu-pct-bar"><div class="stu-pct-fill" style="width:${s.pct}%"></div></div>
+                  <span class="stu-pct-val">${s.pct}%</span>
+                </div>`).join("")}
+              </div>`).join("")}
+            </div>
+          </details>`;
+        }).join("");
+      };
+      renderFolders();
+      const sIn=$("stuFolderSearch");
+      if(sIn)sIn.oninput=()=>renderFolders(sIn.value);
+    }catch(e){
+      $("stuFoldersList").innerHTML='<p class="mute">לא הצלחנו לטעון את תיקיות הסטודנטים.</p>';
+    }
+    return;
+  }
+    if(adminTab==="questions"){
     const opts=SUB.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join("");
     $("admin").innerHTML=`<button class="back" data-a="home">→ כל התיקיות</button>
       <h2>ניהול מערכת</h2>${tabsHtml}
@@ -3493,21 +4184,27 @@ async function adminView(msg="",isErr=false){
   show("admin");
   try{
     const q=await fdb.collection("users").get();
-    const us=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0));
-    $("userList").innerHTML=us.map(u=>{
+    const us=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{
+      const pa=!a.approved?0:1,pb=!b.approved?0:1;
+      return pa!==pb?pa-pb:(b.created||0)-(a.created||0);
+    });
+    const pendingCnt=us.filter(u=>!u.approved&&!(u.email&&ADMIN_EMAIL&&u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase())).length;
+    const pendHdr=pendingCnt?`<div class="cfg-warn" style="margin:0 0 10px"><strong>ממתינים לאישור שלך: ${pendingCnt}</strong> — לחץ ״אשר״ ליד כל משתמש שתרצה להפעיל.</div>`:"";
+    $("userList").innerHTML=pendHdr+(us.map(u=>{
       const self=u.email&&ADMIN_EMAIL&&u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase();
       const role=self?"admin":(u.role||"student");
       const rCls=role==="admin"?"badge-adm":role==="lecturer"?"badge-lect":"badge-stu";
       const trLabel=role==="lecturer"&&u.track&&u.track!=="all"?` · ${TRACK_NAMES[u.track]||u.track}`:"";
+      const colLabel=u.college?` · ${esc(u.college)}`:"";
       return `<div class="row adm-row">
         <div class="adm-row-top">
           <div class="user-info">
-            <span class="rn">${esc(u.name||u.username||u.email)}</span>
+            <span class="rn">${esc(u.name||u.username||u.email)}${colLabel}</span>
             <small dir="ltr">${esc(u.username||u.email)}</small>
           </div>
           <div style="display:flex;gap:6px;align-items:center">
             <span class="${rCls}">${ROLE_NAMES[role]||"סטודנט"}${trLabel}</span>
-            <span class="${u.approved?"badge-ok":"badge-off"}">${u.approved?"פעיל":"חסום"}</span>
+            <span class="${u.approved?"badge-ok":"badge-off"}">${u.approved?"פעיל":"ממתין לאישור"}</span>
           </div>
         </div>
         ${self?"":`<div class="admin-actions">
@@ -3518,7 +4215,7 @@ async function adminView(msg="",isErr=false){
           <button class="danger" data-a="wipeProg" data-id="${u.id}">אפס התקדמות</button>
         </div>`}
       </div>`;
-    }).join("")||'<p class="mute">עדיין אין משתמשים.</p>';
+    }).join("")||'<p class="mute">עדיין אין משתמשים.</p>');
   }catch(e){
     $("userList").innerHTML='<p class="mute">לא הצלחנו לטעון את הרשימה.</p>';
   }
@@ -3813,11 +4510,9 @@ async function lecturerView(msg="",isErr=false){
       $("lectStuList").innerHTML=stu.map(u=>`<div class="row adm-row">
         <div class="adm-row-top">
           <div class="user-info"><span class="rn">${esc(u.name||u.username||u.email)}</span><small dir="ltr">${esc(u.username||u.email)}</small></div>
-          <span class="${u.approved?"badge-ok":"badge-off"}">${u.approved?"פעיל":"חסום"}</span>
+          <span class="${u.approved?"badge-ok":"badge-off"}">${u.approved?"פעיל":"ממתין לאישור"}</span>
         </div>
-        <div class="admin-actions">
-          <button data-a="lectSetap" data-id="${u.id}" data-v="${u.approved?0:1}">${u.approved?"חסום":"אשר"}</button>
-        </div>
+        <div class="mute" style="font-size:12px;margin-top:4px">${u.approved?"חשבון מאושר על ידי המנהל":"ממתין לאישור מנהל המערכת"}</div>
       </div>`).join("")||'<p class="mute">אין עדיין סטודנטים רשומים.</p>';
     }catch(e){$("lectStuList").innerHTML='<p class="mute">לא הצלחנו לטעון את רשימת הסטודנטים.</p>'}
     return;
@@ -3850,7 +4545,7 @@ async function lecturerView(msg="",isErr=false){
       <div class="adm-row-top">
         <div class="user-info">
           <span class="rn">${esc(r.u.name||r.u.username||r.u.email)}</span>
-          <small>${r.td} תרגילים נכונים · דיוק ${r.td?r.acc+"%":"—"} · רצף ${r.days} ימים · פעילות אחרונה: ${r.last}</small>
+          <small>${r.u.college?esc(r.u.college)+" · ":""}${r.td} תרגילים נכונים · דיוק ${r.td?r.acc+"%":"—"} · רצף ${r.days} ימים · פעילות אחרונה: ${r.last}</small>
         </div>
         <span class="${r.u.approved?"badge-ok":"badge-off"}">${r.u.approved?"פעיל":"חסום"}</span>
       </div>
@@ -3905,7 +4600,7 @@ async function lectDelTask(id){
   }catch(e){lecturerView("מחיקת ההודעה נכשלה.",true)}
 }
 async function lectSetApproved(id,v){
-  if(!isLecturer(user)||!fdb)return;
+  if(!isAdmin(user)||!fdb)return;
   try{await fdb.doc("users/"+id).update({approved:v});lecturerView(v?"הסטודנט אושר.":"הסטודנט נחסם.",false)}
   catch(e){lecturerView("עדכון הסטטוס נכשל.",true)}
 }
@@ -4057,6 +4752,9 @@ async function lectDelMedia(id){
   }catch(e){lecturerView("מחיקת השרטוט נכשלה.",true)}
 }
 document.addEventListener("change",e=>{
+  if(e.target&&e.target.id==="profCollege"){
+    const w=$("profColOtherWrap");if(w)w.style.display=e.target.value==="אחר"?"block":"none";
+  }
   if(e.target&&e.target.id==="mdTrack"){
     const el=$("mdSub");
     if(el)el.innerHTML=lectSubsForTrack(e.target.value).map((f,i)=>`<option value="${i}">${f[0]}</option>`).join("");
